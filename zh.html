@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 工程与自动化作品集｜浏览器一键交互演示</title>
+  <meta name="description" content="零后端静态交互作品集：现场体验 n8n 跨境礼品报价流、多租户引用溯源 RAG 与 GDPR 删除、财报/发票抽取与 MCP 协议审计、抗故障异步 ETL 熔断模拟。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AI 系统工程与自动化作品集</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#sandbox-1">n8n 定制报价</a>
+        <a href="#sandbox-2">多租户 RAG</a>
+        <a href="#sandbox-3">抽取与 MCP</a>
+        <a href="#sandbox-4">抗故障 ETL</a>
+        <a href="#systems-go">Go 并发优化</a>
+        <a href="#engagement">合作与付款</a>
+        <a class="lang-switch" href="./index.html">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">固定总价里程碑交付 · 60/60 PYTEST · 213/213 GO -RACE · 零密钥硬编码</div>
+      <h1>不看空洞 PPT，直接在浏览器现场验证 4 套生产级 AI 工程方案。</h1>
+      <p class="hero-lead">
+        面向外贸电商自动化、多租户企业知识库、结构化财报/发票抽取（MCP 协议）及多源开放平台 ETL 场景。下方 4 个交互沙盒完全在本地浏览器运行，1:1 映射对应 Python / FastAPI / n8n 后端仓库的真实逻辑，方便您在签约前直观检验工程细节。
+      </p>
+
+      <div class="sandbox-jump">
+        <a class="jump-pill" href="#sandbox-1">01 · Shopify 礼品 AI 预览与 n8n</a>
+        <a class="jump-pill" href="#sandbox-2">02 · 多租户白标 RAG + GDPR</a>
+        <a class="jump-pill" href="#sandbox-3">03 · 发票/财报抽取 + MCP 审计</a>
+        <a class="jump-pill" href="#sandbox-4">04 · 异步 ETL 熔断与字段漂移</a>
+        <a class="jump-pill" href="#systems-go">05 · Go 高并发游标优化案例</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-value">60 / 60</div>
+          <div class="kpi-label">4 套独立 Python 工程样板全量 pytest 回归通过</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">213 / 213</div>
+          <div class="kpi-label">Go 并发竞态 (-race) 与数据库平滑升级测试通过</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0 泄露</div>
+          <div class="kpi-label">全仓库通过 Gitleaks 密钥扫描，日志自动脱敏 PII</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">¥0 离线联调</div>
+          <div class="kpi-label">交付默认内置离线 Mock 模式，上线前零 API 试错成本</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 1 -->
+    <section id="sandbox-1" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">沙盒 01 · 外贸定制与电商工作流</div>
+          <h2 class="section-title">Shopify 出口定制礼品 AI 视觉预览 + 阶梯报价 + n8n 14 节点追踪</h2>
+          <p class="section-desc">
+            对应 <code>export-gift-ai-workflow</code>（16/16 pytest）。切换 SKU、起订量、工艺与配色，实时渲染矢量定制效果图、计算美元/人民币 FOB 阶梯价，并模拟 Webhook 幂等防重命中。
+          </p>
+        </div>
+        <span id="s1-status-badge" class="badge badge-pass">14 节点执行完成</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">定制效果图预览与 n8n 工作流节点追踪</div>
+          <div class="tag-row">
+            <span class="tech-tag">n8n 14 节点 JSON</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">SHA-256 幂等去重</span>
+            <span class="tech-tag">死信队列重放</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="control-grid">
+              <div class="field">
+                <label for="s1-sku">出口礼品 SKU</label>
+                <select id="s1-sku">
+                  <option value="TUMBLER-20OZ">20oz 不锈钢保温杯 ($9.80, MOQ 100)</option>
+                  <option value="TOTE-12OZ">12安环保棉帆布袋 ($3.40, MOQ 200)</option>
+                  <option value="BAMBOO-BOX">竹木商务礼盒套装 ($14.50, MOQ 50)</option>
+                  <option value="MUG-CERAMIC">14oz 哑光陶瓷杯 ($6.20, MOQ 100)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s1-qty">采购数量</label>
+                <input id="s1-qty" type="number" min="10" max="50000" step="50" value="500" />
+              </div>
+              <div class="field">
+                <label for="s1-craft">定制工艺</label>
+                <select id="s1-craft">
+                  <option value="laser">激光雕刻 (+$0.45 / 版费 $35)</option>
+                  <option value="uv">UV 全彩直喷 (+$0.85 / 版费 $50)</option>
+                  <option value="silkscreen">丝网印 (+$0.30 / 版费 $45)</option>
+                  <option value="deboss">凹印压纹 (+$0.65 / 版费 $60)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s1-brand">定制品牌字样</label>
+                <input id="s1-brand" type="text" maxlength="22" value="NORTHSTAR" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="s1-tagline">活动副标题 / 标语</label>
+              <input id="s1-tagline" type="text" maxlength="28" value="2026 PARTNER SUMMIT" />
+            </div>
+
+            <div class="field">
+              <label>产品配色</label>
+              <div class="swatch-row">
+                <button type="button" class="swatch-btn active" data-color="#1E3A5F" style="background:#1E3A5F" aria-label="深海军蓝"></button>
+                <button type="button" class="swatch-btn" data-color="#0F766E" style="background:#0F766E" aria-label="深松石绿"></button>
+                <button type="button" class="swatch-btn" data-color="#1E293B" style="background:#1E293B" aria-label="哑光曜石黑"></button>
+                <button type="button" class="swatch-btn" data-color="#9A3412" style="background:#9A3412" aria-label="赤陶棕"></button>
+                <button type="button" class="swatch-btn" data-color="#D6C7B2" style="background:#D6C7B2" aria-label="原木沙色"></button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="s1-replay" type="checkbox" />
+              <span>模拟 Shopify Webhook 重复推送（验证幂等缓存命中，避免重复生图扣费）</span>
+            </label>
+
+            <div id="s1-svg-stage" class="svg-stage"></div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">单价 (USD)</div>
+                <div id="s1-unit-price" class="m-val">$9.47</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">总报价 (USD)</div>
+                <div id="s1-total-usd" class="m-val">$4,770.00</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">折合人民币 (RMB)</div>
+                <div id="s1-total-rmb" class="m-val">¥34,344.00</div>
+              </div>
+            </div>
+
+            <div id="s1-quote-meta" class="event-row">FOB Ningbo</div>
+
+            <div>
+              <div class="field"><label>n8n 14 节点执行轨迹</label></div>
+              <div id="s1-node-trace" class="node-trace"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 2 -->
+    <section id="sandbox-2" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">沙盒 02 · 多租户白标 AI 对话平台</div>
+          <h2 class="section-title">模块化多租户角色切换 + 精确引用 RAG + GDPR 一键软/硬删除</h2>
+          <p class="section-desc">
+            对应 <code>modular-character-rag-platform</code>（12/12 pytest）。切换两个完全隔离的白标品牌，实测跨租户机密防泄露拦截，并触发符合欧洲 GDPR 第 17 条的软/硬删除，生成 SHA-256 审计回执。
+          </p>
+        </div>
+        <span id="s2-ground-badge" class="badge badge-pass">已引用溯源</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div id="s2-brand-label" class="sandbox-head-title">Meridian DealCoach · Elena Vance</div>
+          <div class="btn-row">
+            <button type="button" class="btn active-tab" data-tenant-btn="negotiation-pro">品牌 A：商务谈判教练</button>
+            <button type="button" class="btn" data-tenant-btn="dev-onboard">品牌 B：研发运维导师</button>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="field">
+              <label for="s2-query">向当前租户独立知识库提问</label>
+              <input id="s2-query" type="text" value="What does OMEGA-PRICING-9472 allow?" />
+            </div>
+
+            <div class="btn-row">
+              <button id="s2-run-btn" type="button" class="btn btn-primary">发起引用检索</button>
+              <button type="button" class="btn" data-s2-preset="What does OMEGA-PRICING-9472 allow?">探测 A 租户机密条款</button>
+              <button type="button" class="btn" data-s2-preset="What command runs an instant canary rollback?">查询灰度回滚命令</button>
+              <button type="button" class="btn" data-s2-preset="How do we trade Net-60 payment terms?">查询 Net-60 账期规则</button>
+            </div>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">租户剩余 Token 预算</div>
+                <div id="s2-budget" class="m-val">28,412 tok</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">整数微美元计量</div>
+                <div id="s2-cost" class="m-val">433 micro-USD</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">向量隔离策略</div>
+                <div class="m-val">按 tenant_id 强隔离</div>
+              </div>
+            </div>
+
+            <div id="s2-user-snapshot" class="event-row">用户数据状态</div>
+
+            <div class="btn-row">
+              <button id="s2-gdpr-soft" type="button" class="btn btn-warn">GDPR 软删除 (eu_user_42)</button>
+              <button id="s2-gdpr-hard" type="button" class="btn btn-danger">GDPR 硬清除 + SHA-256 审计回执</button>
+              <button id="s2-reset" type="button" class="btn">重置租户数据</button>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="event-row ok" id="s2-reply">引用回复预览</div>
+
+            <div>
+              <div class="field"><label>命中文档切片与评分</label></div>
+              <div id="s2-citations" class="citation-list"></div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>零明文 PII 日志 / GDPR SHA-256 审计回执</span>
+                <span>邮箱自动脱敏</span>
+              </div>
+              <pre id="s2-console" class="console-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 3 -->
+    <section id="sandbox-3" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">沙盒 03 · 财报/发票结构化抽取与 MCP 工具服务</div>
+          <h2 class="section-title">严格 JSON Schema 校验 + 算术对账审计 + MCP JSON-RPC 2.0 调试台</h2>
+          <p class="section-desc">
+            对应 <code>doc-intel-mcp-rag</code>（16/16 pytest，含真实标准输入输出子进程 MCP 契约测试）。体验多格式单据抽取、算术勾稽校验、虚假数值幻觉拦截以及标准 MCP 协议报文。
+          </p>
+        </div>
+        <span id="s3-verdict-badge" class="badge badge-pass">SCHEMA &amp; 算术全通过</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">结构化抽取审计与 MCP 报文查看器</div>
+          <div class="tag-row">
+            <span class="tech-tag">JSON Schema 2020-12</span>
+            <span class="tech-tag">BM25 + 向量混合检索</span>
+            <span class="tech-tag">MCP 2024-11-05</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="control-grid">
+              <div class="field">
+                <label for="s3-doc">选择合成测试样本文档</label>
+                <select id="s3-doc">
+                  <option value="vendor_invoice">供应商发票 INV-2026-0842（PDF / CSV）</option>
+                  <option value="financial_report">Northstar Q3 2026 财报（Markdown）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s3-scenario">切换校验演练场景</label>
+                <select id="s3-scenario">
+                  <option value="clean">正常抽取与忠实引证（全通过）</option>
+                  <option value="tampered_math">注入篡改总额/营收（触发算术对账拦截）</option>
+                  <option value="hallucinated_claim">注入捏造数值声明（触发幻觉拒答）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>原始文档摘录（全合成数据，零真实客户隐私）</span>
+                <span>来源追踪</span>
+              </div>
+              <pre id="s3-raw-source" class="console-pre"></pre>
+            </div>
+
+            <div>
+              <div class="field"><label>确定性算术勾稽对账</label></div>
+              <div id="s3-audit-checks" class="event-list"></div>
+            </div>
+
+            <div>
+              <div class="field"><label>数值幻觉拦截检查</label></div>
+              <div id="s3-claim-box" class="event-row ok"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="btn-row">
+              <button type="button" class="btn active-tab" data-s3-tool="extract_document_fields">extract_document_fields</button>
+              <button type="button" class="btn" data-s3-tool="query_with_citations">query_with_citations</button>
+              <button type="button" class="btn" data-s3-tool="audit_extraction_confidence">audit_extraction_confidence</button>
+              <button type="button" class="btn" data-s3-tool="tools/list">tools/list</button>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>MCP STDIN -&gt; JSON-RPC 2.0 请求报文</span>
+                <span>stdio</span>
+              </div>
+              <pre id="s3-mcp-req" class="console-pre"></pre>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>MCP STDOUT &lt;- JSON-RPC 2.0 结构化响应</span>
+                <span>isError: false</span>
+              </div>
+              <pre id="s3-mcp-res" class="console-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 4 -->
+    <section id="sandbox-4" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">沙盒 04 · 高可靠异步采集与数据 ETL</div>
+          <h2 class="section-title">多源商品 API / 网页采集：三态熔断器、字段漂移告警与 SHA-256 去重</h2>
+          <p class="section-desc">
+            对应 <code>resilient-web-etl-scraper</code>（16/16 pytest）。适合电商返利/开放平台 API 长期维护与数据入库场景：点击注入 429/503 故障触发熔断，推进冷却时间进入半开探测，并观察字段漂移隔离与 SHA-256 去重效果。
+          </p>
+        </div>
+        <span id="s4-state-badge" class="badge badge-pass">CLOSED (t=0s)</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">三态熔断器与 SHA-256 幂等入库模拟器</div>
+          <div class="tag-row">
+            <span class="tech-tag">令牌桶限流</span>
+            <span class="tech-tag">三态熔断器</span>
+            <span class="tech-tag">Schema 漂移告警</span>
+            <span class="tech-tag">AI 文案审核队列</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="btn-row">
+              <button id="s4-btn-sync" type="button" class="btn btn-primary">执行正常同步</button>
+              <button id="s4-btn-spike" type="button" class="btn btn-danger">注入 429/503 限流故障</button>
+              <button id="s4-btn-cooldown" type="button" class="btn btn-warn">推进冷却 (+30s)</button>
+              <button id="s4-btn-drift" type="button" class="btn">注入上游字段改名/脏数据</button>
+              <button id="s4-btn-price" type="button" class="btn">模拟商品降价 (版本号+1)</button>
+              <button id="s4-btn-reset" type="button" class="btn">重置模拟器</button>
+            </div>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">新增入库</div>
+                <div id="s4-inserted" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">改价更新</div>
+                <div id="s4-updated" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">SHA-256 去重跳过</div>
+                <div id="s4-skipped" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">字段漂移告警</div>
+                <div id="s4-drift" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">熔断快速拦截</div>
+                <div id="s4-fast-rej" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">待审 AI 文案任务</div>
+                <div id="s4-jobs" class="m-val">0</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="field"><label>状态机流转与采集事件流</label></div>
+              <div id="s4-events" class="event-list"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="field"><label>SQLite 商品主表（基于 SHA-256 幂等更新）</label></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>数据来源</th>
+                    <th>券后价</th>
+                    <th>版本</th>
+                    <th>SHA-256 指纹</th>
+                  </tr>
+                </thead>
+                <tbody id="s4-sku-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS ENGINEERING HIGHLIGHT -->
+    <section id="systems-go" class="section">
+      <div class="highlight-card">
+        <span class="badge badge-pass">底层系统工程能力 · 已通过全量并发测试（本地待提交补丁）</span>
+        <h2>Go 高并发队列性能优化：从 O(N) 轮询降维至 O(1) 共享流游标</h2>
+        <p>
+          针对开源多智能体网关项目（<code>staysup/agentbus</code> #219）的定时轮询写放大缺陷，在本地独立分支（<code>fix/watch-ons-shared-cursor</code>，尚未向上游提 PR/合并）完成外科手术级优化：引入增量式 <code>watch_cursors</code> 共享游标表、内存按会话精确扇出、CAS 并发回退保护与老库无缝升级播种，仅改动 3 个核心文件即消除随历史会话线性增长的数据库 IO 瓶颈。
+        </p>
+
+        <div class="bench-grid">
+          <div class="bench-box">
+            <div class="b-num">200 -&gt; 1</div>
+            <div class="b-lbl">200 个常驻监听时空闲心跳读库次数</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">200 -&gt; 0</div>
+            <div class="b-lbl">空闲心跳 SQLite 行写入（无关事件最多写 1 行）</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">205 -&gt; O(1)</div>
+            <div class="b-lbl">目标事件触发时的写放大开销</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">213 / 213</div>
+            <div class="b-lbl"><code>go test -race</code> 并发竞态与集成测试全通过</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPARENT CHINESE ENGAGEMENT & 30% UPFRONT WORKFLOW -->
+    <section id="engagement" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">透明合作与付款规范（电鸭 / 亚太远程客户）</div>
+          <h2 class="section-title">先对齐验收标准、30% 定金启动、分里程碑验收交付</h2>
+          <p class="section-desc">
+            支持异步远程固定总价项目制与长期兼职（每月稳定 8-12 个工作日）。坚持「不破坏既有核心库表、每次迭代自带自动化测试用例、尾款结清交付完整无硬编码源码与 Docker 部署文档」。
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier">方式一 · 2 天付费试单（日薪制推荐）</div>
+          <div class="pricing-amount">¥700 - ¥900 / 天</div>
+          <ul class="pricing-list">
+            <li>先挑 1 个边界清晰的小模块做 2 天付费试单，验证代码规范与响应速度</li>
+            <li>严格先读懂现有表结构与调用链，未经确认不擅自重构核心代码</li>
+            <li>每次提交附带边界回归测试、变更说明与回滚步骤</li>
+            <li>试单满意后转入每月 8-12 天长期稳定远程合作（周结/半月结）</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">方式二 · 固定总价里程碑（项目制标准）</div>
+          <div class="pricing-amount">30% + 40% + 30%</div>
+          <ul class="pricing-list">
+            <li><strong>30% 预付定金启动</strong>：书面锁定字段契约、接口清单与验收测试用例后正式开工</li>
+            <li><strong>40% 中期里程碑</strong>：交付核心链路可运行演示环境 + 离线 Mock 测试通过</li>
+            <li><strong>30% 终验尾款</strong>：真实密钥联调通过，结清后移交全套源码、Docker 脚本与运维手册</li>
+            <li>包含约定的缺陷修复质保期（新增需求另行书面评估工时）</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">方式三 · 标准模块化交付参考周期</div>
+          <div class="pricing-amount">1 - 14 周按需拆解</div>
+          <ul class="pricing-list">
+            <li>n8n + Shopify 单个自动化闭环：1-2 周（参考 ¥4,000 - ¥8,000/模块）</li>
+            <li>财报/发票抽取 + 引用 RAG / MCP 服务：1-2 周</li>
+            <li>多租户白标 AI 角色对话平台（含 GDPR 与多模型路由）：12-14 周分 4 阶段交付</li>
+            <li>全套支持中/英文技术文档与 OpenAPI 规范输出</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>零后端纯静态交互作品集 · 全部示例采用合成测试数据（零客户隐私）</span>
+      <span><a href="./index.html">Switch to English Version</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

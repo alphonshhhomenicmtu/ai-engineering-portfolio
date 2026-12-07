@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Systems &amp; Automation Engineering Portfolio | Interactive Demos</title>
+  <meta name="description" content="Zero-backend interactive portfolio showcasing tested Python RAG, MCP servers, n8n e-commerce workflows, resilient ETL pipelines, and Go concurrency engineering." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>AI Systems Engineering Portfolio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#sandbox-1">n8n Workflow</a>
+        <a href="#sandbox-2">Multi-Tenant RAG</a>
+        <a href="#sandbox-3">Extractor &amp; MCP</a>
+        <a href="#sandbox-4">Resilient ETL</a>
+        <a href="#systems-go">Go Systems</a>
+        <a href="#engagement">Fixed-Price</a>
+        <a class="lang-switch" href="./zh.html">中文版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">FIXED-PRICE AI BACKENDS · 60/60 PYTEST · 213/213 GO -RACE · ZERO API SPEND</div>
+      <h1>Production AI Backends, MCP Servers, and Fault-Tolerant Workflows You Can Test Right Now.</h1>
+      <p class="hero-lead">
+        Most AI prototypes work once in a notebook and fail under real traffic. Every sandbox below runs deterministically in your browser and mirrors our verified Python, FastAPI, n8n, and Go codebases: strict JSON Schema enforcement, arithmetic auditing, tenant isolation, GDPR erasure, and circuit-breaker fault recovery.
+      </p>
+
+      <div class="sandbox-jump">
+        <a class="jump-pill" href="#sandbox-1">01 · Shopify n8n Preview</a>
+        <a class="jump-pill" href="#sandbox-2">02 · Multi-Tenant RAG + GDPR</a>
+        <a class="jump-pill" href="#sandbox-3">03 · Financial Extractor + MCP</a>
+        <a class="jump-pill" href="#sandbox-4">04 · ETL Circuit Breaker</a>
+        <a class="jump-pill" href="#systems-go">05 · Go Shared-Cursor Case Study</a>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-value">60 / 60</div>
+          <div class="kpi-label">Automated pytest checks across 4 standalone Python demos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">213 / 213</div>
+          <div class="kpi-label">Go -race concurrency &amp; upgrade tests on shared-cursor patch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0 Leaks</div>
+          <div class="kpi-label">Gitleaks verified secret-free repos with PII-redacted logs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">$0 Mock Mode</div>
+          <div class="kpi-label">Offline test harness included before wiring live LLM/API keys</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 1 -->
+    <section id="sandbox-1" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Sandbox 01 · E-Commerce Workflow Automation</div>
+          <h2 class="section-title">Shopify Export Gift AI Custom Preview + Tiered Quote Calculator</h2>
+          <p class="section-desc">
+            Mirrors <code>export-gift-ai-workflow</code> (16/16 pytest). Change SKU, quantity, finish color, or engraving copy to render a live vector mockup, compute FOB tiered pricing in USD/RMB, and inspect the 14-node n8n idempotency trace.
+          </p>
+        </div>
+        <span id="s1-status-badge" class="badge badge-pass">14 NODES OK</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">Live Interactive Quote &amp; n8n Pipeline Trace</div>
+          <div class="tag-row">
+            <span class="tech-tag">n8n 14-Node JSON</span>
+            <span class="tech-tag">FastAPI</span>
+            <span class="tech-tag">Idempotency-Key</span>
+            <span class="tech-tag">DLQ Replay</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="control-grid">
+              <div class="field">
+                <label for="s1-sku">Export SKU</label>
+                <select id="s1-sku">
+                  <option value="TUMBLER-20OZ">20oz Stainless Tumbler ($9.80, MOQ 100)</option>
+                  <option value="TOTE-12OZ">12oz Eco Canvas Tote ($3.40, MOQ 200)</option>
+                  <option value="BAMBOO-BOX">Executive Bamboo Box ($14.50, MOQ 50)</option>
+                  <option value="MUG-CERAMIC">14oz Matte Ceramic Mug ($6.20, MOQ 100)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s1-qty">Order Quantity</label>
+                <input id="s1-qty" type="number" min="10" max="50000" step="50" value="500" />
+              </div>
+              <div class="field">
+                <label for="s1-craft">Logo Craft Method</label>
+                <select id="s1-craft">
+                  <option value="laser">Laser Engraving (+$0.45 / $35 setup)</option>
+                  <option value="uv">UV Full-Color (+$0.85 / $50 setup)</option>
+                  <option value="silkscreen">Silkscreen (+$0.30 / $45 setup)</option>
+                  <option value="deboss">Blind Deboss (+$0.65 / $60 setup)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s1-brand">Brand Mark Text</label>
+                <input id="s1-brand" type="text" maxlength="22" value="NORTHSTAR" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="s1-tagline">Event / Campaign Tagline</label>
+              <input id="s1-tagline" type="text" maxlength="28" value="2026 PARTNER SUMMIT" />
+            </div>
+
+            <div class="field">
+              <label>Surface Finish Swatch</label>
+              <div class="swatch-row">
+                <button type="button" class="swatch-btn active" data-color="#1E3A5F" style="background:#1E3A5F" aria-label="Navy finish"></button>
+                <button type="button" class="swatch-btn" data-color="#0F766E" style="background:#0F766E" aria-label="Deep teal finish"></button>
+                <button type="button" class="swatch-btn" data-color="#1E293B" style="background:#1E293B" aria-label="Matte slate finish"></button>
+                <button type="button" class="swatch-btn" data-color="#9A3412" style="background:#9A3412" aria-label="Terracotta finish"></button>
+                <button type="button" class="swatch-btn" data-color="#D6C7B2" style="background:#D6C7B2" aria-label="Natural sand finish"></button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="s1-replay" type="checkbox" />
+              <span>Simulate duplicate Shopify webhook replay (tests SHA-256 idempotency cache hit)</span>
+            </label>
+
+            <div id="s1-svg-stage" class="svg-stage"></div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">Unit Price (USD)</div>
+                <div id="s1-unit-price" class="m-val">$9.47</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Total Quote (USD)</div>
+                <div id="s1-total-usd" class="m-val">$4,770.00</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Est. Total (RMB)</div>
+                <div id="s1-total-rmb" class="m-val">¥34,344.00</div>
+              </div>
+            </div>
+
+            <div id="s1-quote-meta" class="event-row">FOB Ningbo</div>
+
+            <div>
+              <div class="field"><label>n8n 14-Node Execution Trace</label></div>
+              <div id="s1-node-trace" class="node-trace"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 2 -->
+    <section id="sandbox-2" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Sandbox 02 · Multi-Tenant White-Label SaaS</div>
+          <h2 class="section-title">Multi-Tenant AI Character &amp; Citation RAG Switcher + GDPR Art.17 Erasure</h2>
+          <p class="section-desc">
+            Mirrors <code>modular-character-rag-platform</code> (12/12 pytest). Switch white-label brands, probe cross-tenant secret isolation, verify exact chunk citations, and trigger soft or hard GDPR erasure with real SHA-256 receipts.
+          </p>
+        </div>
+        <span id="s2-ground-badge" class="badge badge-pass">GROUNDED</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div id="s2-brand-label" class="sandbox-head-title">Meridian DealCoach · Elena Vance</div>
+          <div class="btn-row">
+            <button type="button" class="btn active-tab" data-tenant-btn="negotiation-pro">Brand A: Meridian DealCoach</button>
+            <button type="button" class="btn" data-tenant-btn="dev-onboard">Brand B: Atlas Eng Mentor</button>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="field">
+              <label for="s2-query">Ask Active Tenant Knowledge Base</label>
+              <input id="s2-query" type="text" value="What does OMEGA-PRICING-9472 allow?" />
+            </div>
+
+            <div class="btn-row">
+              <button id="s2-run-btn" type="button" class="btn btn-primary">Run Grounded Query</button>
+              <button type="button" class="btn" data-s2-preset="What does OMEGA-PRICING-9472 allow?">Probe Secret Clause</button>
+              <button type="button" class="btn" data-s2-preset="What command runs an instant canary rollback?">Probe SRE Rollback</button>
+              <button type="button" class="btn" data-s2-preset="How do we trade Net-60 payment terms?">Ask Net-60 Rule</button>
+            </div>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">Remaining Budget</div>
+                <div id="s2-budget" class="m-val">28,412 tok</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Metered Cost</div>
+                <div id="s2-cost" class="m-val">433 micro-USD</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Isolation Mode</div>
+                <div class="m-val">Strict Partition</div>
+              </div>
+            </div>
+
+            <div id="s2-user-snapshot" class="event-row">User eu_user_42 state</div>
+
+            <div class="btn-row">
+              <button id="s2-gdpr-soft" type="button" class="btn btn-warn">GDPR Soft Delete (eu_user_42)</button>
+              <button id="s2-gdpr-hard" type="button" class="btn btn-danger">GDPR Hard Erase + SHA-256 Receipt</button>
+              <button id="s2-reset" type="button" class="btn">Reset Tenants</button>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="event-row ok" id="s2-reply">Grounded reply preview</div>
+
+            <div>
+              <div class="field"><label>Retrieved Tenant Citations</label></div>
+              <div id="s2-citations" class="citation-list"></div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>PII-SCRUBBED LOG / GDPR SHA-256 AUDIT RECEIPT</span>
+                <span>ZERO RAW EMAILS</span>
+              </div>
+              <pre id="s2-console" class="console-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 3 -->
+    <section id="sandbox-3" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Sandbox 03 · Structured Extraction &amp; Model Context Protocol</div>
+          <h2 class="section-title">Financial Report / Invoice Extractor &amp; MCP JSON-RPC 2.0 Inspector</h2>
+          <p class="section-desc">
+            Mirrors <code>doc-intel-mcp-rag</code> (16/16 pytest, including live stdin/stdout subprocess MCP tests). Test Draft 2020-12 schema validation, arithmetic cross-checks, ungrounded numeric claim rejection, and live MCP tool payloads.
+          </p>
+        </div>
+        <span id="s3-verdict-badge" class="badge badge-pass">SCHEMA + ARITHMETIC PASS</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">Deterministic Audit &amp; Stdio MCP Inspector</div>
+          <div class="tag-row">
+            <span class="tech-tag">Draft 2020-12 Schema</span>
+            <span class="tech-tag">Okapi BM25 + Vector</span>
+            <span class="tech-tag">MCP 2024-11-05</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="control-grid">
+              <div class="field">
+                <label for="s3-doc">Synthetic Fixture Document</label>
+                <select id="s3-doc">
+                  <option value="vendor_invoice">Vendor Invoice INV-2026-0842 (PDF / CSV)</option>
+                  <option value="financial_report">Northstar Q3 2026 Financial Report (MD)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="s3-scenario">Verification Drill</label>
+                <select id="s3-scenario">
+                  <option value="clean">Clean Extraction &amp; Grounded Claim</option>
+                  <option value="tampered_math">Inject Tampered Total / Revenue Drift</option>
+                  <option value="hallucinated_claim">Inject Hallucinated Claim Numbers</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>SOURCE DOCUMENT SPAN (SYNTHETIC, ZERO PII)</span>
+                <span>PROVENANCE</span>
+              </div>
+              <pre id="s3-raw-source" class="console-pre"></pre>
+            </div>
+
+            <div>
+              <div class="field"><label>Arithmetic Reconciliation Checks</label></div>
+              <div id="s3-audit-checks" class="event-list"></div>
+            </div>
+
+            <div>
+              <div class="field"><label>Hallucination / Claim Grounding Check</label></div>
+              <div id="s3-claim-box" class="event-row ok"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="btn-row">
+              <button type="button" class="btn active-tab" data-s3-tool="extract_document_fields">extract_document_fields</button>
+              <button type="button" class="btn" data-s3-tool="query_with_citations">query_with_citations</button>
+              <button type="button" class="btn" data-s3-tool="audit_extraction_confidence">audit_extraction_confidence</button>
+              <button type="button" class="btn" data-s3-tool="tools/list">tools/list</button>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>MCP STDIN -> JSON-RPC 2.0 REQUEST</span>
+                <span>stdio</span>
+              </div>
+              <pre id="s3-mcp-req" class="console-pre"></pre>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>MCP STDOUT <- JSON-RPC 2.0 STRUCTURED RESPONSE</span>
+                <span>isError: false</span>
+              </div>
+              <pre id="s3-mcp-res" class="console-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 4 -->
+    <section id="sandbox-4" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Sandbox 04 · Async Data Engineering &amp; Fault Isolation</div>
+          <h2 class="section-title">Antifragile ETL Circuit-Breaker &amp; Schema-Drift Simulator</h2>
+          <p class="section-desc">
+            Mirrors <code>resilient-web-etl-scraper</code> (16/16 pytest). Inject HTTP 429/503 spikes until the breaker trips <code>CLOSED -&gt; OPEN</code>, advance the 30s cooldown into <code>HALF_OPEN</code>, trigger upstream schema drift, and verify SHA-256 deduplication.
+          </p>
+        </div>
+        <span id="s4-state-badge" class="badge badge-pass">CLOSED (t=0s)</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">Interactive 3-State Circuit Breaker &amp; SHA-256 Dedup Store</div>
+          <div class="tag-row">
+            <span class="tech-tag">Asyncio Token Bucket</span>
+            <span class="tech-tag">3-State Circuit Breaker</span>
+            <span class="tech-tag">Schema-Drift Guard</span>
+            <span class="tech-tag">SHA-256 Dedup</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="btn-row">
+              <button id="s4-btn-sync" type="button" class="btn btn-primary">Run Clean Sync</button>
+              <button id="s4-btn-spike" type="button" class="btn btn-danger">Inject 429 / 503 Spike</button>
+              <button id="s4-btn-cooldown" type="button" class="btn btn-warn">Advance Cooldown (+30s)</button>
+              <button id="s4-btn-drift" type="button" class="btn">Inject Schema Drift</button>
+              <button id="s4-btn-price" type="button" class="btn">Simulate Price Drop</button>
+              <button id="s4-btn-reset" type="button" class="btn">Reset</button>
+            </div>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">Inserted</div>
+                <div id="s4-inserted" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Updated (Rev+)</div>
+                <div id="s4-updated" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Skipped (Dedup)</div>
+                <div id="s4-skipped" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Drift Alerts</div>
+                <div id="s4-drift" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Fast-Rejected</div>
+                <div id="s4-fast-rej" class="m-val">0</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">AI Copy Jobs</div>
+                <div id="s4-jobs" class="m-val">0</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="field"><label>State Transition &amp; Pipeline Event Stream</label></div>
+              <div id="s4-events" class="event-list"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div class="field"><label>SQLite Catalog Store (SHA-256 Deduplicated)</label></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Source</th>
+                    <th>Final Price</th>
+                    <th>Revision</th>
+                    <th>SHA-256 Prefix</th>
+                  </tr>
+                </thead>
+                <tbody id="s4-sku-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEMS ENGINEERING HIGHLIGHT (GO #219) -->
+    <section id="systems-go" class="section">
+      <div class="highlight-card">
+        <span class="badge badge-pass">SYSTEMS ENGINEERING · TESTED LOCAL PATCH READY FOR UPSTREAM REVIEW</span>
+        <h2>Go High-Concurrency Queue Optimization: O(N) to O(1) Shared Stream Cursor</h2>
+        <p>
+          Prepared a surgical Go + SQLite performance fix targeting issue #219 on an open-source multi-agent gateway (<code>staysup/agentbus</code>, local branch <code>fix/watch-ons-shared-cursor</code>, not yet submitted/merged upstream). Replaced per-watcher polling loops and N-row write fan-outs with an additive <code>watch_cursors</code> table, in-memory session dispatch, compare-and-swap rewind safety, and upgrade cursor seeding across 3 focused files.
+        </p>
+
+        <div class="bench-grid">
+          <div class="bench-box">
+            <div class="b-num">200 -&gt; 1</div>
+            <div class="b-lbl">Idle tick record reads across 200 standing watchers</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">200 -&gt; 0</div>
+            <div class="b-lbl">Idle tick SQLite row writes (1 row max on unrelated turn)</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">205 -&gt; O(1)</div>
+            <div class="b-lbl">Watched turn completion write amplification</div>
+          </div>
+          <div class="bench-box">
+            <div class="b-num">213 / 213</div>
+            <div class="b-lbl"><code>go test -race ./queue/...</code> + cross-package integration tests PASS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIXED-PRICE ENGAGEMENT -->
+    <section id="engagement" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Fixed-Price Delivery Model</div>
+          <h2 class="section-title">Scoped Milestones, Escrow Safety, and Verifiable Handover</h2>
+          <p class="section-desc">
+            Available for Upwork Fixed-Price escrow milestones, Contra USDC direct contracts, and remote async Go/Python backend engagements. Every project ships with an offline mock harness, automated tests, and zero hardcoded credentials.
+          </p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-tier">Starter · 3-5 Days</div>
+          <div class="pricing-amount">$650 - $1,100</div>
+          <ul class="pricing-list">
+            <li>Single-purpose MCP stdio server (3-5 tools) OR 1 importable n8n workflow with idempotency</li>
+            <li>Strict Draft 2020-12 JSON Schema validation</li>
+            <li>Offline mock test harness + 10+ automated pytest checks</li>
+            <li>Clean README + Claude Desktop / Cursor / Docker config</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Production Service · 7-12 Days</div>
+          <div class="pricing-amount">$1,200 - $2,400</div>
+          <ul class="pricing-list">
+            <li>PDF/CSV financial extractor + hybrid BM25/vector citation RAG OR resilient multi-source ETL</li>
+            <li>Arithmetic reconciliation, hallucination refusal, or 3-state circuit breaker + schema-drift alerts</li>
+            <li>SHA-256 idempotent batch / dedup store + redacted structured logging</li>
+            <li>15+ regression tests + Docker Compose handover</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Multi-Tenant Platform · 2-6 Weeks</div>
+          <div class="pricing-amount">Fixed Milestone Plan</div>
+          <ul class="pricing-list">
+            <li>White-label multi-tenant FastAPI + pgvector RAG platform with per-tenant budgets</li>
+            <li>GDPR soft/hard erasure endpoints with SHA-256 audit receipts</li>
+            <li>Pluggable OpenAI / Anthropic / Gemini router + role-based admin UI</li>
+            <li>Full source + IP handover upon final milestone acceptance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Zero-Backend Static Portfolio · Deterministic Client-Side Sandboxes · Synthetic Non-PII Data Only</span>
+      <span><a href="./zh.html">Switch to 中文版 (Eleduck / APAC)</a></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

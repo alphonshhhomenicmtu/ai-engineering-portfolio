@@ -7,6 +7,7 @@ import {
   MultiTenantRagEngine,
   TENANT_BRANDS,
   computeGiftPreview,
+  evaluateWebhookTriage,
   extractAndAuditDocument,
 } from './engine.js';
 
@@ -303,9 +304,61 @@ function mountEtlSandbox() {
   render(sim.runCleanSync());
 }
 
+/* ---------------- Mount Sandbox 5: Real-Time Webhook & Multi-Agent Triage Firewall ---------------- */
+
+function mountTriageSandbox() {
+  const scenarioEl = byId('s5-scenario');
+  const tamperEl = byId('s5-tamper');
+  const replayEl = byId('s5-replay');
+
+  function render() {
+    const out = evaluateWebhookTriage({
+      scenarioId: scenarioEl.value,
+      tamperSignature: tamperEl.checked,
+      simulateReplay: replayEl.checked,
+    });
+
+    const badge = byId('s5-action-badge');
+    if (out.httpStatus === 401 || out.policyAction === 'BLOCKED_INJECTION') {
+      badge.className = 'badge badge-fail';
+    } else if (out.policyAction === 'AUTO_DRAFT_READY') {
+      badge.className = 'badge badge-pass';
+    } else {
+      badge.className = 'badge badge-warn';
+    }
+    badge.textContent =
+      out.httpStatus === 401
+        ? IS_ZH ? 'HTTP 401 验签拦截' : 'HTTP 401 HMAC REJECTED'
+        : out.replayedFromCache
+          ? `${out.policyAction} (CACHED)`
+          : out.policyAction;
+
+    byId('s5-http-status').textContent = `HTTP ${out.httpStatus}`;
+    byId('s5-priority-sla').textContent = `${out.priority} · ${out.slaMinutes}m SLA`;
+    byId('s5-queue').textContent = out.routingQueue;
+    byId('s5-hmac-header').textContent = `X-Webhook-Signature: ${out.signatureSent.slice(0, 38)}...`;
+    byId('s5-sanitized-body').textContent = out.sanitizedBody;
+
+    byId('s5-stages').innerHTML = out.stageTraces
+      .map((st) => {
+        const cls = st.status === 'blocked' ? 'error' : st.status === 'flagged' ? 'warn' : 'ok';
+        return `<div class="event-row ${cls}"><strong>${escapeHtml(st.stage)}</strong> (${st.ms}ms): ${escapeHtml(st.summary)}</div>`;
+      })
+      .join('');
+
+    byId('s5-receipt').textContent = JSON.stringify(out.auditReceipt, null, 2);
+  }
+
+  for (const el of [scenarioEl, tamperEl, replayEl]) {
+    el.addEventListener('change', render);
+  }
+  render();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   if (byId('s1-sku')) mountGiftSandbox();
   if (byId('s2-query')) mountRagSandbox();
   if (byId('s3-doc')) mountMcpSandbox();
   if (byId('s4-btn-sync')) mountEtlSandbox();
+  if (byId('s5-scenario')) mountTriageSandbox();
 });

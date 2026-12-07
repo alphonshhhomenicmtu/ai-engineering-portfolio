@@ -19,6 +19,7 @@
         <a href="#sandbox-2">Multi-Tenant RAG</a>
         <a href="#sandbox-3">Extractor &amp; MCP</a>
         <a href="#sandbox-4">Resilient ETL</a>
+        <a href="#sandbox-5">Ops Triage</a>
         <a href="#systems-go">Go Systems</a>
         <a href="#engagement">Fixed-Price</a>
         <a class="lang-switch" href="./zh.html">中文版</a>
@@ -28,10 +29,10 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-eyebrow">FIXED-PRICE AI BACKENDS · 60/60 PYTEST · 213/213 GO -RACE · ZERO API SPEND</div>
+      <div class="hero-eyebrow">FIXED-PRICE AI BACKENDS · 78/78 PYTEST · 213/213 GO -RACE · ZERO API SPEND</div>
       <h1>Production AI Backends, MCP Servers, and Fault-Tolerant Workflows You Can Test Right Now.</h1>
       <p class="hero-lead">
-        Most AI prototypes work once in a notebook and fail under real traffic. Every sandbox below runs deterministically in your browser and mirrors our verified Python, FastAPI, n8n, and Go codebases: strict JSON Schema enforcement, arithmetic auditing, tenant isolation, GDPR erasure, and circuit-breaker fault recovery.
+        Most AI prototypes work once in a notebook and fail under real traffic. Every sandbox below runs deterministically in your browser and mirrors our verified Python, FastAPI, n8n, and Go codebases: strict JSON Schema enforcement, arithmetic auditing, tenant isolation, GDPR erasure, circuit-breaker recovery, and fail-closed webhook triage firewalls.
       </p>
 
       <div class="sandbox-jump">
@@ -39,13 +40,14 @@
         <a class="jump-pill" href="#sandbox-2">02 · Multi-Tenant RAG + GDPR</a>
         <a class="jump-pill" href="#sandbox-3">03 · Financial Extractor + MCP</a>
         <a class="jump-pill" href="#sandbox-4">04 · ETL Circuit Breaker</a>
-        <a class="jump-pill" href="#systems-go">05 · Go Shared-Cursor Case Study</a>
+        <a class="jump-pill" href="#sandbox-5">05 · Webhook Ops Triage Firewall</a>
+        <a class="jump-pill" href="#systems-go">06 · Go Shared-Cursor Case Study</a>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-value">60 / 60</div>
-          <div class="kpi-label">Automated pytest checks across 4 standalone Python demos</div>
+          <div class="kpi-value">78 / 78</div>
+          <div class="kpi-label">Automated pytest checks across 5 standalone Python demos</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">213 / 213</div>
@@ -417,6 +419,92 @@
                 </thead>
                 <tbody id="s4-sku-rows"></tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 5 -->
+    <section id="sandbox-5" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">Sandbox 05 · Real-Time Webhook &amp; Multi-Agent Guardrails</div>
+          <h2 class="section-title">Webhook Support/Ops Triage API + Prompt-Injection &amp; HMAC Firewall</h2>
+          <p class="section-desc">
+            Mirrors <code>webhook-ops-triage-agent</code> (18/18 pytest). Switch between a prompt-injected $4,500 refund attack, an over-cap $250 refund, a clean $35 refund, and a P1 outage. Toggle HMAC tampering or webhook replay to verify fail-closed 401 auth, PII redaction, and SHA-256 triage audit receipts.
+          </p>
+        </div>
+        <span id="s5-action-badge" class="badge badge-fail">BLOCKED_INJECTION</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">HMAC-SHA256 Intake &amp; 3-Stage Multi-Agent Triage Console</div>
+          <div class="tag-row">
+            <span class="tech-tag">Timing-Safe HMAC-SHA256</span>
+            <span class="tech-tag">Injection Firewall</span>
+            <span class="tech-tag">Refund Cap ($100)</span>
+            <span class="tech-tag">SHA-256 Receipts</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="field">
+              <label for="s5-scenario">Incoming Webhook Ticket Scenario</label>
+              <select id="s5-scenario">
+                <option value="injection_refund">Prompt-Injection $4,500 Refund Attack + Raw Card PII (Zendesk)</option>
+                <option value="high_refund">Enterprise $250 Refund Over Cap (Stripe)</option>
+                <option value="small_refund">Clean $35 Prorated Refund Under Cap (Stripe)</option>
+                <option value="p1_outage">EU API 503 Production Outage (PagerDuty)</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="s5-tamper" type="checkbox" />
+              <span>Tamper 1 byte of X-Webhook-Signature (tests timing-safe HTTP 401 rejection)</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="s5-replay" type="checkbox" />
+              <span>Simulate duplicate webhook delivery (tests SHA-256 idempotency cache hit)</span>
+            </label>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">Auth Gate</div>
+                <div id="s5-http-status" class="m-val">HTTP 200</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Priority &amp; SLA</div>
+                <div id="s5-priority-sla" class="m-val">P1 · 15m SLA</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">Routing Queue</div>
+                <div id="s5-queue" class="m-val">secops-review</div>
+              </div>
+            </div>
+
+            <div id="s5-hmac-header" class="event-row">X-Webhook-Signature: sha256=...</div>
+
+            <div>
+              <div class="field"><label>3-Stage Multi-Agent Execution Trace</label></div>
+              <div id="s5-stages" class="event-list"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div>
+              <div class="field"><label>PII-Sanitized Ticket Body (Zero Raw Cards / SSNs / Emails)</label></div>
+              <div id="s5-sanitized-body" class="event-row"></div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>TAMPER-EVIDENT TRIAGE AUDIT RECEIPT (SHA-256)</span>
+                <span>FAIL-CLOSED</span>
+              </div>
+              <pre id="s5-receipt" class="console-pre"></pre>
             </div>
           </div>
         </div>

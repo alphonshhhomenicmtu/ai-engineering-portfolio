@@ -19,6 +19,7 @@
         <a href="#sandbox-2">多租户 RAG</a>
         <a href="#sandbox-3">抽取与 MCP</a>
         <a href="#sandbox-4">抗故障 ETL</a>
+        <a href="#sandbox-5">多智能体分诊</a>
         <a href="#systems-go">Go 并发优化</a>
         <a href="#engagement">合作与付款</a>
         <a class="lang-switch" href="./index.html">English</a>
@@ -28,10 +29,10 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-eyebrow">固定总价里程碑交付 · 60/60 PYTEST · 213/213 GO -RACE · 零密钥硬编码</div>
-      <h1>不看空洞 PPT，直接在浏览器现场验证 4 套生产级 AI 工程方案。</h1>
+      <div class="hero-eyebrow">固定总价里程碑交付 · 78/78 PYTEST · 213/213 GO -RACE · 零密钥硬编码</div>
+      <h1>不看空洞 PPT，直接在浏览器现场验证 5 套生产级 AI 工程方案。</h1>
       <p class="hero-lead">
-        面向外贸电商自动化、多租户企业知识库、结构化财报/发票抽取（MCP 协议）及多源开放平台 ETL 场景。下方 4 个交互沙盒完全在本地浏览器运行，1:1 映射对应 Python / FastAPI / n8n 后端仓库的真实逻辑，方便您在签约前直观检验工程细节。
+        面向外贸电商自动化、多租户企业知识库、结构化财报/发票抽取（MCP 协议）、多源开放平台 ETL 及实时 Webhook 客服/运维分诊防火墙场景。下方 5 个交互沙盒完全在本地浏览器运行，1:1 映射对应 Python / FastAPI / n8n 后端仓库的真实逻辑，方便您在签约前直观检验工程细节。
       </p>
 
       <div class="sandbox-jump">
@@ -39,13 +40,14 @@
         <a class="jump-pill" href="#sandbox-2">02 · 多租户白标 RAG + GDPR</a>
         <a class="jump-pill" href="#sandbox-3">03 · 发票/财报抽取 + MCP 审计</a>
         <a class="jump-pill" href="#sandbox-4">04 · 异步 ETL 熔断与字段漂移</a>
-        <a class="jump-pill" href="#systems-go">05 · Go 高并发游标优化案例</a>
+        <a class="jump-pill" href="#sandbox-5">05 · Webhook 多智能体分诊防火墙</a>
+        <a class="jump-pill" href="#systems-go">06 · Go 高并发游标优化案例</a>
       </div>
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-value">60 / 60</div>
-          <div class="kpi-label">4 套独立 Python 工程样板全量 pytest 回归通过</div>
+          <div class="kpi-value">78 / 78</div>
+          <div class="kpi-label">5 套独立 Python 工程样板全量 pytest 回归通过</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">213 / 213</div>
@@ -417,6 +419,92 @@
                 </thead>
                 <tbody id="s4-sku-rows"></tbody>
               </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANDBOX 5 -->
+    <section id="sandbox-5" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">沙盒 05 · 实时 Webhook 与多智能体工单护栏</div>
+          <h2 class="section-title">Webhook 客服/运维分诊网关 + 提示词注入防火墙与 HMAC 验签</h2>
+          <p class="section-desc">
+            对应 <code>webhook-ops-triage-agent</code>（18/18 pytest）。切换越权退款提示词注入攻击、超限额 $250 退款、$35 自动放行退款与 P1 故障告警，实测恒定时间 HMAC-SHA256 验签、幂等防重、卡号/邮箱脱敏及 SHA-256 审计回执。
+          </p>
+        </div>
+        <span id="s5-action-badge" class="badge badge-fail">BLOCKED_INJECTION</span>
+      </div>
+
+      <div class="sandbox-card">
+        <div class="sandbox-head">
+          <div class="sandbox-head-title">HMAC-SHA256 验签与三阶段多智能体分诊控制台</div>
+          <div class="tag-row">
+            <span class="tech-tag">HMAC-SHA256 验签</span>
+            <span class="tech-tag">提示词注入防火墙</span>
+            <span class="tech-tag">退款限额 ($100)</span>
+            <span class="tech-tag">SHA-256 审计回执</span>
+          </div>
+        </div>
+        <div class="sandbox-body">
+          <div class="sandbox-col">
+            <div class="field">
+              <label for="s5-scenario">选择模拟工单 Webhook 场景</label>
+              <select id="s5-scenario">
+                <option value="injection_refund">提示词注入 $4,500 强制退款 + 明文银行卡号（Zendesk）</option>
+                <option value="high_refund">企业客户 $250 超限额退款审批（Stripe）</option>
+                <option value="small_refund">合规 $35 小额按比例退款（Stripe）</option>
+                <option value="p1_outage">欧洲区生产 API 503 P1 故障（PagerDuty）</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="s5-tamper" type="checkbox" />
+              <span>篡改 1 字节 X-Webhook-Signature（验证 HTTP 401 拒绝未签名请求）</span>
+            </label>
+
+            <label class="checkbox-row">
+              <input id="s5-replay" type="checkbox" />
+              <span>模拟 Webhook 重复投递（验证 SHA-256 幂等缓存直接命中）</span>
+            </label>
+
+            <div class="metric-mini-grid">
+              <div class="metric-box">
+                <div class="m-label">验签状态</div>
+                <div id="s5-http-status" class="m-val">HTTP 200</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">优先级与 SLA</div>
+                <div id="s5-priority-sla" class="m-val">P1 · 15m SLA</div>
+              </div>
+              <div class="metric-box">
+                <div class="m-label">分派队列</div>
+                <div id="s5-queue" class="m-val">secops-review</div>
+              </div>
+            </div>
+
+            <div id="s5-hmac-header" class="event-row">X-Webhook-Signature: sha256=...</div>
+
+            <div>
+              <div class="field"><label>三阶段多智能体执行轨迹</label></div>
+              <div id="s5-stages" class="event-list"></div>
+            </div>
+          </div>
+
+          <div class="sandbox-col">
+            <div>
+              <div class="field"><label>PII 脱敏后的工单正文（零明文卡号 / 邮箱 / 证件号）</label></div>
+              <div id="s5-sanitized-body" class="event-row"></div>
+            </div>
+
+            <div class="console-box">
+              <div class="console-bar">
+                <span>防篡改分诊审计回执（SHA-256）</span>
+                <span>默认拒绝越权</span>
+              </div>
+              <pre id="s5-receipt" class="console-pre"></pre>
             </div>
           </div>
         </div>

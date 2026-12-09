@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 工程与自动化作品集｜浏览器一键交互演示</title>
-  <meta name="description" content="零后端静态交互作品集：现场体验 n8n 跨境礼品报价流、多租户引用溯源 RAG 与 GDPR 删除、财报/发票抽取与 MCP 协议审计、抗故障异步 ETL 熔断模拟。" />
+  <meta name="description" content="零后端交互作品集：展示 FluxSpec Studio（152/152）、PE-Verify V5（679/679）、Atlassian Forge v3 MCP 套件、Rust/Solana/Twilio 安全防线，以及 5 套浏览器可交互沙盒。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 22l4.5-12h5L23 22h-3.4l-.8-2.4h-5.6L12.4 22H9zm5.1-5.2h3.8L16 11.4l-1.9 5.4z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,6 +16,7 @@
         <span>AI 系统工程与自动化作品集</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
+        <a href="#verified-systems">线上实证</a>
         <a href="#sandbox-1">n8n 定制报价</a>
         <a href="#sandbox-2">多租户 RAG</a>
         <a href="#sandbox-3">抽取与 MCP</a>
@@ -29,13 +31,20 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-eyebrow">固定总价里程碑交付 · 78/78 PYTEST · 213/213 GO -RACE · 零密钥硬编码</div>
-      <h1>不看空洞 PPT，直接在浏览器现场验证 5 套生产级 AI 工程方案。</h1>
+      <div class="hero-eyebrow">异步固定总价交付 · 679/679 智能体验证 · 152/152 BFL 实拍流 · 135 FORGE MCP · 251 安全防线 · 213 GO -RACE</div>
+      <h1>可公开核验的生产级 AI 工程系统、MCP 套件与浏览器现场沙盒。</h1>
       <p class="hero-lead">
-        面向外贸电商自动化、多租户企业知识库、结构化财报/发票抽取（MCP 协议）、多源开放平台 ETL 及实时 Webhook 客服/运维分诊防火墙场景。下方 5 个交互沙盒完全在本地浏览器运行，1:1 映射对应 Python / FastAPI / n8n 后端仓库的真实逻辑，方便您在签约前直观检验工程细节。
+        大部分 AI 原型在笔记本上跑通一次，但在并发、预算漂移或脏数据面前直接崩溃。下方可公开检验我们的最新线上发布（多模态 BFL FLUX 流水线、智能体验证框架、Atlassian Forge v3 MCP 套件、Rust/Solana/Twilio 安全防线），并在浏览器里现场测试 5 套 1:1 映射后端逻辑的确定性沙盒。
       </p>
 
+      <div class="hero-actions">
+        <a class="btn-cta-primary" href="https://contra.com/alphonso_homenick_vaj1jv65/work" target="_blank" rel="noopener noreferrer">Contra 托管固定总价合作 (USDC)</a>
+        <a class="btn-cta-secondary" href="mailto:alphonshhhomenicmtu50@gmail.com?subject=Fixed-Scope%20Engineering%20Inquiry">直接邮件沟通需求</a>
+        <a class="btn-cta-secondary" href="#verified-systems">查看公开线上实证</a>
+      </div>
+
       <div class="sandbox-jump">
+        <a class="jump-pill" href="#verified-systems">00 · 最新线上生产实证</a>
         <a class="jump-pill" href="#sandbox-1">01 · Shopify 礼品 AI 预览与 n8n</a>
         <a class="jump-pill" href="#sandbox-2">02 · 多租户白标 RAG + GDPR</a>
         <a class="jump-pill" href="#sandbox-3">03 · 发票/财报抽取 + MCP 审计</a>
@@ -46,21 +55,115 @@
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-value">78 / 78</div>
-          <div class="kpi-label">5 套独立 Python 工程样板全量 pytest 回归通过</div>
+          <div class="kpi-value">679 / 679</div>
+          <div class="kpi-label">PE-Verify V5 智能体验证框架通过（含 24/24 位级一致复现）</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">213 / 213</div>
-          <div class="kpi-label">Go 并发竞态 (-race) 与数据库平滑升级测试通过</div>
+          <div class="kpi-value">152 / 152</div>
+          <div class="kpi-label">FluxSpec Studio 测试通过，6 端点 BFL FLUX 8/8 实拍全链路</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">0 泄露</div>
-          <div class="kpi-label">全仓库通过 Gitleaks 密钥扫描，日志自动脱敏 PII</div>
+          <div class="kpi-value">135 + 251</div>
+          <div class="kpi-label">Forge v3 MCP（43+45+47）与安全策略测试（102+81+68）</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">¥0 离线联调</div>
-          <div class="kpi-label">交付默认内置离线 Mock 模式，上线前零 API 试错成本</div>
+          <div class="kpi-value">78 + 213</div>
+          <div class="kpi-label">5 套浏览器交互沙盒 pytest 与 Go -race 高并发测试通过</div>
         </div>
+      </div>
+    </section>
+
+    <!-- VERIFIED PRODUCTION SYSTEMS -->
+    <section id="verified-systems" class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">可公开检验的源码与线上演示</div>
+          <h2 class="section-title">最新已交付生产系统（公开 GitHub 仓库与在线控制台）</h2>
+          <p class="section-desc">
+            以下系统均附带完整自动化回归测试、整数级预算或字段契约护栏，以及零明文密钥扫描验证。
+          </p>
+        </div>
+        <span class="badge badge-pass">公开链接均 HTTP 200</span>
+      </div>
+
+      <div class="proof-grid">
+        <article class="proof-card">
+          <div class="proof-head">
+            <h3 class="proof-title">FluxSpec Studio - 多模态 BFL FLUX 生产流水线</h3>
+            <span class="badge badge-pass">152/152 PYTEST · 8/8 实拍</span>
+          </div>
+          <p class="proof-copy">
+            100% 接入 6 个真实 BFL FLUX API 端点并跑通 8/8 全动态视频分镜链路，内置 SHA-256 缓存复现与整数 micro-USD 费用熔断护栏，152/152 离线 pytest 测试确保任何付费调用前先完成边界校验。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">6 真实 BFL 端点</span>
+            <span class="tech-tag">8/8 动态分镜流水线</span>
+            <span class="tech-tag">micro-USD 费用护栏</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://alphonshhhomenicmtu.github.io/flux-in-production-studio/" target="_blank" rel="noopener noreferrer">打开在线控制台</a>
+            <a href="https://github.com/alphonshhhomenicmtu/flux-in-production-studio" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+          </div>
+        </article>
+
+        <article class="proof-card">
+          <div class="proof-head">
+            <h3 class="proof-title">PE-Verify V5 - 智能体工程验证框架</h3>
+            <span class="badge badge-pass">679/679 PYTEST · 24/24 复现</span>
+          </div>
+          <p class="proof-copy">
+            面向复杂 Agent 流程的确定性评估底座，强制执行步骤级契约校验、闭合 Schema 边界、Token/费用计账与 24/24 位级一致消融回放，在上线前拦截隐蔽退化问题。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">679/679 Pytest</span>
+            <span class="tech-tag">24/24 位级一致回放</span>
+            <span class="tech-tag">默认拒止异常状态</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness" target="_blank" rel="noopener noreferrer">查看仓库与测试集</a>
+          </div>
+        </article>
+
+        <article class="proof-card">
+          <div class="proof-head">
+            <h3 class="proof-title">企业级 Atlassian Forge v3 MCP 套件</h3>
+            <span class="badge badge-pass">43/43 · 45/45 · 47/47</span>
+          </div>
+          <p class="proof-copy">
+            三套生产级 Atlassian Forge v3 与 MCP 工具：ContextBridge（43/43 测试）跨 Jira/Confluence 交接工程上下文，TrialGuard GxP（45/45 测试）面向合规变更审计，ClausePulse（47/47 测试）负责合同条款核查。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Forge v3 运行时</span>
+            <span class="tech-tag">ContextBridge 43/43</span>
+            <span class="tech-tag">TrialGuard GxP 45/45</span>
+            <span class="tech-tag">ClausePulse 47/47</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/alphonshhhomenicmtu/contextbridge-codegeist" target="_blank" rel="noopener noreferrer">ContextBridge</a>
+            <a href="https://github.com/alphonshhhomenicmtu/trialguard-gxp-codegeist" target="_blank" rel="noopener noreferrer">TrialGuard GxP</a>
+            <a href="https://github.com/alphonshhhomenicmtu/clausepulse-codegeist" target="_blank" rel="noopener noreferrer">ClausePulse</a>
+          </div>
+        </article>
+
+        <article class="proof-card">
+          <div class="proof-head">
+            <h3 class="proof-title">安全策略与实时语音/链上防护系统</h3>
+            <span class="badge badge-pass">102 · 81 · 68 测试通过</span>
+          </div>
+          <p class="proof-copy">
+            覆盖支付、链上交易与实时语音流边界：ZecGuard Rust 支出策略防火墙（102/102 cargo 测试 + u64 溢出检查与属性测试）、GeckoGuard Solana 交易前风控 MCP（81/81 Vitest）与 VoiceGuard Twilio Cloud Run 语音网关（68/68 Vitest）。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">ZecGuard 102/102 Cargo</span>
+            <span class="tech-tag">GeckoGuard 81/81 Vitest</span>
+            <span class="tech-tag">VoiceGuard 68/68 Vitest</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/alphonshhhomenicmtu/zecguard" target="_blank" rel="noopener noreferrer">ZecGuard Rust</a>
+            <a href="https://alphonshhhomenicmtu.github.io/geckoguard-solana-mcp/" target="_blank" rel="noopener noreferrer">GeckoGuard 在线演示</a>
+            <a href="https://alphonshhhomenicmtu.github.io/voiceguard-twilio-relay/" target="_blank" rel="noopener noreferrer">VoiceGuard 在线演示</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -585,13 +688,26 @@
           </ul>
         </div>
       </div>
+
+      <div class="cta-banner">
+        <div class="cta-banner-copy">
+          <h3>准备发起异步固定总价或里程碑合作？</h3>
+          <p>
+            发送需求简介或 GitHub Issue 链接，即可收到书面验收清单、分里程碑排期与离线自动化测试覆盖方案；支持 Contra USDC 担保或直接对公/里程碑结算。
+          </p>
+        </div>
+        <div class="cta-banner-actions">
+          <a class="btn-cta-primary" href="https://contra.com/alphonso_homenick_vaj1jv65/work" target="_blank" rel="noopener noreferrer">前往 Contra 发起合作</a>
+          <a class="btn-cta-secondary" href="mailto:alphonshhhomenicmtu50@gmail.com?subject=Async%20Milestone%20Scope%20Request">alphonshhhomenicmtu50@gmail.com</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>零后端纯静态交互作品集 · 全部示例采用合成测试数据（零客户隐私）</span>
-      <span><a href="./index.html">Switch to English Version</a></span>
+      <span><a href="https://contra.com/alphonso_homenick_vaj1jv65/work" target="_blank" rel="noopener noreferrer">Contra 主页</a> · <a href="mailto:alphonshhhomenicmtu50@gmail.com">直接邮件联系</a> · <a href="./index.html">Switch to English Version</a></span>
     </div>
   </footer>
 

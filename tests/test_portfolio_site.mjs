@@ -67,6 +67,7 @@ test('index.html and zh.html contain valid landmarks, zero external CDNs, and ev
     assert.match(html, /<header[\s>]/i, `${htmlFile} missing header`);
     assert.match(html, /<main[\s>]/i, `${htmlFile} missing main`);
     assert.match(html, /<footer[\s>]/i, `${htmlFile} missing footer`);
+    assert.match(html, /<link[^>]+rel=["']icon["'][^>]+image\/svg\+xml/i, `${htmlFile} missing inline SVG favicon`);
 
     // Zero external CDN script or stylesheet dependencies
     assert.equal(/<(?:script|link)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html), false, `${htmlFile} references external CDN`);
@@ -277,6 +278,37 @@ test('Go systems engineering card states benchmark accurately without falsely cl
   assert.ok(zh.includes('200 -&gt; 1'));
   assert.ok(zh.includes('213 / 213'));
   assert.ok(zh.includes('尚未向上游提 PR/合并'));
+});
+
+test('Verified Dec 2026 production proof cards and async fixed-scope CTAs are present in index.html and zh.html', () => {
+  const requiredTokens = [
+    'https://alphonshhhomenicmtu.github.io/flux-in-production-studio/',
+    '152/152',
+    '8/8',
+    'https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness',
+    '679/679',
+    '24/24',
+    'ContextBridge',
+    '43/43',
+    'TrialGuard GxP',
+    '45/45',
+    'ClausePulse',
+    '47/47',
+    'https://github.com/alphonshhhomenicmtu/zecguard',
+    '102/102',
+    'https://alphonshhhomenicmtu.github.io/geckoguard-solana-mcp/',
+    '81/81',
+    'https://alphonshhhomenicmtu.github.io/voiceguard-twilio-relay/',
+    '68/68',
+    'https://contra.com/alphonso_homenick_vaj1jv65/work',
+    'mailto:alphonshhhomenicmtu50@gmail.com',
+  ];
+  for (const htmlFile of ['index.html', 'zh.html']) {
+    const content = readSiteFile(htmlFile);
+    for (const token of requiredTokens) {
+      assert.ok(content.includes(token), `${htmlFile} missing verified token/link: ${token}`);
+    }
+  }
 });
 
 test('styles.css enforces responsive breakpoints and zero horizontal overflow guards', () => {

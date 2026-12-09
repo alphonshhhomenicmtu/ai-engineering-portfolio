@@ -1,6 +1,6 @@
-# Interactive Remote AI Engineering Portfolio Site
+# Interactive Remote AI Engineering Portfolio Site (v2)
 
-Zero-backend, static GitHub Pages portfolio showcasing 5 deterministic in-browser sandboxes mirroring our tested Python, FastAPI, n8n, MCP, and multi-agent guardrail engineering demos (78/78 pytest), plus a Go high-concurrency performance case study (213/213 Go -race).
+Zero-backend static GitHub Pages portfolio showcasing both verified live production releases (FluxSpec Studio `152/152`, PE-Verify V5 `679/679`, Atlassian Forge v3 MCP Suite `43/43` + `45/45` + `47/47`, Security/Policy Firewalls `102/102` + `81/81` + `68/68`, and Go concurrency `213/213 Go -race`) and 5 deterministic in-browser sandboxes (`78/78 pytest`).
 
 ## Pages & Assets
 

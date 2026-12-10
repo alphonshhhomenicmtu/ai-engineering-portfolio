@@ -280,14 +280,23 @@ test('Go systems engineering card states benchmark accurately without falsely cl
   assert.ok(zh.includes('尚未向上游提 PR/合并'));
 });
 
-test('Verified Dec 2026 production proof cards and async fixed-scope CTAs are present in index.html and zh.html', () => {
+test('Verified Dec 2026 V3 production proof cards, RoleForge showcase, and per-order scopes are present in index.html and zh.html', () => {
   const requiredTokens = [
+    'https://alphonshhhomenicmtu.github.io/roleforge-negotiation-studio/',
+    'https://github.com/alphonshhhomenicmtu/roleforge-negotiation-studio',
+    '26/26',
+    'https://alphonshhhomenicmtu.github.io/reconpilot-audit-studio/',
+    'https://github.com/alphonshhhomenicmtu/reconpilot-audit-studio',
+    '39/39',
+    'BigInt',
     'https://alphonshhhomenicmtu.github.io/flux-in-production-studio/',
+    'https://www.youtube.com/watch?v=HtQrMyJEZJY',
     '152/152',
     '8/8',
     'https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness',
-    '679/679',
-    '24/24',
+    '709/709',
+    '72/72',
+    'AST',
     'ContextBridge',
     '43/43',
     'TrialGuard GxP',
@@ -299,7 +308,7 @@ test('Verified Dec 2026 production proof cards and async fixed-scope CTAs are pr
     'https://alphonshhhomenicmtu.github.io/geckoguard-solana-mcp/',
     '81/81',
     'https://alphonshhhomenicmtu.github.io/voiceguard-twilio-relay/',
-    '68/68',
+    '77/77',
     'https://contra.com/alphonso_homenick_vaj1jv65/work',
     'mailto:alphonshhhomenicmtu50@gmail.com',
   ];
@@ -308,6 +317,16 @@ test('Verified Dec 2026 production proof cards and async fixed-scope CTAs are pr
     for (const token of requiredTokens) {
       assert.ok(content.includes(token), `${htmlFile} missing verified token/link: ${token}`);
     }
+  }
+
+  const en = readSiteFile('index.html');
+  for (const enToken of ['OWASP LLM Top 10', 'CWE', 'MCP', 'Rust', 'scope-grid']) {
+    assert.ok(en.includes(enToken), `index.html missing V3 EN scope token: ${enToken}`);
+  }
+
+  const zh = readSiteFile('zh.html');
+  for (const zhToken of ['Harbor / Terminal-Bench / Three.js 3D', 'Citation RAG', '30% / 70%', 'scope-grid']) {
+    assert.ok(zh.includes(zhToken), `zh.html missing V3 CN scope token: ${zhToken}`);
   }
 });
 

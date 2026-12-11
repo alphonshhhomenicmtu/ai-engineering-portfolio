@@ -280,7 +280,7 @@ test('Go systems engineering card states benchmark accurately without falsely cl
   assert.ok(zh.includes('尚未向上游提 PR/合并'));
 });
 
-test('Verified Dec 2026 V3 production proof cards, RoleForge showcase, and per-order scopes are present in index.html and zh.html', () => {
+test('Verified Dec 2026 V3.5 production proof cards, Feishu RAG Kit, 8-sample Docker RL catalog, and per-order scopes are present in index.html and zh.html', () => {
   const requiredTokens = [
     'https://alphonshhhomenicmtu.github.io/roleforge-negotiation-studio/',
     'https://github.com/alphonshhhomenicmtu/roleforge-negotiation-studio',
@@ -309,6 +309,13 @@ test('Verified Dec 2026 V3 production proof cards, RoleForge showcase, and per-o
     '81/81',
     'https://alphonshhhomenicmtu.github.io/voiceguard-twilio-relay/',
     '77/77',
+    'https://github.com/alphonshhhomenicmtu/enterprise-feishu-rag-kit',
+    '25/25',
+    'Three.js r172',
+    'asyncio',
+    'Rust',
+    'go test -race',
+    '--network none',
     'https://contra.com/alphonso_homenick_vaj1jv65/work',
     'mailto:alphonshhhomenicmtu50@gmail.com',
   ];
@@ -320,13 +327,13 @@ test('Verified Dec 2026 V3 production proof cards, RoleForge showcase, and per-o
   }
 
   const en = readSiteFile('index.html');
-  for (const enToken of ['OWASP LLM Top 10', 'CWE', 'MCP', 'Rust', 'scope-grid']) {
-    assert.ok(en.includes(enToken), `index.html missing V3 EN scope token: ${enToken}`);
+  for (const enToken of ['OWASP LLM Top 10', 'CWE', 'MCP', 'Rust', 'scope-grid', '1-Week Paid Trial', '4-state anti-cheat']) {
+    assert.ok(en.includes(enToken), `index.html missing V3.5 EN scope token: ${enToken}`);
   }
 
   const zh = readSiteFile('zh.html');
-  for (const zhToken of ['Harbor / Terminal-Bench / Three.js 3D', 'Citation RAG', '30% / 70%', 'scope-grid']) {
-    assert.ok(zh.includes(zhToken), `zh.html missing V3 CN scope token: ${zhToken}`);
+  for (const zhToken of ['Harbor / Terminal-Bench / Three.js 3D', 'Citation RAG', '30% / 70%', 'scope-grid', '1 周付费试单', '四态防作弊']) {
+    assert.ok(zh.includes(zhToken), `zh.html missing V3.5 CN scope token: ${zhToken}`);
   }
 });
 
@@ -377,8 +384,9 @@ test('strict sanitization & language boundary: zero banned English cliches, zero
     ['R', 'EM-'].join(''),
     ['eng', 'ram'].join(''),
     ['Jo', 'ey'].join(''),
+    ['b', 'rix'].join(''),
   ];
-  const internalRe = new RegExp(forbiddenParts.join('|'));
+  const internalRe = new RegExp(forbiddenParts.join('|'), 'i');
 
   for (const fullPath of collectSiteFiles(SITE_DIR)) {
     const txt = fs.readFileSync(fullPath, 'utf8');

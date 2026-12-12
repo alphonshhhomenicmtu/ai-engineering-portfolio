@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 工程与自动化作品集｜浏览器一键交互演示</title>
-  <meta name="description" content="零后端 V3.5 交互作品集：展示 8 套多语言离线 Docker RL 样本库（Python/Rust/Go/3D）、企业级飞书/钉钉/企微私有引证 RAG（25/25 pytest）、RoleForge（26/26）、ReconPilot（39/39）、PE-Verify V5.5（709/709）、FluxSpec（152/152）、Forge v3 MCP 与安全策略防线（260 测试）。" />
+  <meta name="description" content="零后端 V3.6 交互作品集：展示 8 套多语言离线 Docker RL 样本库（Python/Rust/Go/3D）、企业级飞书/钉钉/企微私有引证 RAG（25/25 pytest）、RoleForge（26/26）、ReconPilot（39/39）、PE-Verify V6.1（828/828，90 项检查，36/36 0% FP）、QNX-PulseGuard（34/34 C++20 RTOS）、FluxSpec（152/152）、Forge v3 MCP 与安全策略防线（260 测试）。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 22l4.5-12h5L23 22h-3.4l-.8-2.4h-5.6L12.4 22H9zm5.1-5.2h3.8L16 11.4l-1.9 5.4z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -31,10 +31,10 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-eyebrow">按单固定里程碑交付 · 8 套 DOCKER RL 样本库 · 25/25 飞书/企微 RAG · 709/709 PE-VERIFY V5.5 · 26/26 ROLEFORGE · 39/39 RECONPILOT</div>
+      <div class="hero-eyebrow">按单固定里程碑交付 · 8 套 DOCKER RL 样本库 · 25/25 飞书/企微 RAG · 828/828 PE-VERIFY V6.1 · 34/34 QNX C++20 · 26/26 ROLEFORGE · 39/39 RECONPILOT</div>
       <h1>可公开核验的生产级 AI 系统、Agent 验证底座与按单交付沙盒。</h1>
       <p class="hero-lead">
-        大部分 AI 原型在笔记本上跑通一次，但在并发、预算漂移或跨租户越权面前直接崩溃。下方可公开检验我们的最新线上发布（8 套全离线多语言 Docker RL 与 SWE-Bench 样本库、飞书/钉钉/企业微信私有引证 RAG 套件、RoleForge、ReconPilot、PE-Verify V5.5、FluxSpec 8/8 实拍、Forge v3 MCP、安全防火墙），并在浏览器现场测试 5 套确定性沙盒。
+        大部分 AI 原型在笔记本上跑通一次，但在并发、预算漂移或跨租户越权面前直接崩溃。下方可公开检验我们的最新线上发布（8 套全离线多语言 Docker RL 与 SWE-Bench 样本库、飞书/钉钉/企业微信私有引证 RAG 套件、RoleForge、ReconPilot、PE-Verify V6.1、QNX-PulseGuard C++20 RTOS、FluxSpec 8/8 实拍、Forge v3 MCP、安全防火墙），并在浏览器现场测试 5 套确定性沙盒。
       </p>
 
       <div class="hero-actions">
@@ -56,8 +56,8 @@
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-value">709 / 709</div>
-          <div class="kpi-label">PE-Verify V5.5 pytest（72/72 十二域消融 + AST 循环检测 + 独立 CLI）</div>
+          <div class="kpi-value">828 / 828</div>
+          <div class="kpi-label">PE-Verify V6.1 pytest（90 项物理/量纲检查 + 36/36 幻觉拦截 0% FP）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-value">8 套 + 25</div>
@@ -148,17 +148,17 @@
 
         <article class="proof-card">
           <div class="proof-head">
-            <h3 class="proof-title">PE-Verify V5.5 - 智能体工程验证框架</h3>
-            <span class="badge badge-pass">709/709 PYTEST · 72/72 消融</span>
+            <h3 class="proof-title">PE-Verify V6.1 - 智能体工程验证框架</h3>
+            <span class="badge badge-pass">828/828 PYTEST · 90 项检查 · 36/36</span>
           </div>
           <p class="proof-copy">
-            面向 Agent 流程的确定性评估底座，已升级至 709/709 pytest 通过、72/72 十二域位级一致消融复现、AST 循环/作弊测试检测器与独立离线 CLI，在上线前拦截虚假通过与隐蔽退化。
+            面向 Agent 流程的确定性评估底座（线上 main@03f36e7），已升级至 828/828 pytest 通过、90 项物理与量纲检查、36/36 多域受控幻觉拦截（0% FP）、AST 循环/作弊测试检测器与独立离线 CLI（zero_numpy_runtime=true），在上线前拦截虚假通过与隐蔽退化。
           </p>
           <div class="tag-row">
-            <span class="tech-tag">709/709 Pytest</span>
-            <span class="tech-tag">72/72 十二域消融</span>
-            <span class="tech-tag">AST 循环测试检测器</span>
-            <span class="tech-tag">独立离线 CLI</span>
+            <span class="tech-tag">828/828 Pytest</span>
+            <span class="tech-tag">90 项物理检查</span>
+            <span class="tech-tag">36/36 拦截 · 0% FP</span>
+            <span class="tech-tag">AST 检测器 · 离线 CLI</span>
           </div>
           <div class="proof-links">
             <a href="https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness" target="_blank" rel="noopener noreferrer">查看仓库与测试集</a>
@@ -188,16 +188,17 @@
 
         <article class="proof-card">
           <div class="proof-head">
-            <h3 class="proof-title">安全策略与实时语音/链上防护系统</h3>
-            <span class="badge badge-pass">102 · 81 · 77 测试通过</span>
+            <h3 class="proof-title">安全策略与实时语音/链上/RTOS 防护系统</h3>
+            <span class="badge badge-pass">102 · 81 · 77 · 34 测试通过</span>
           </div>
           <p class="proof-copy">
-            覆盖支付、链上交易与实时语音流边界：ZecGuard Rust 支出策略防火墙（102/102 cargo 测试 + u64 溢出检查与属性测试）、GeckoGuard Solana 交易前风控 MCP（81/81 Vitest）与 VoiceGuard Twilio Cloud Run 实时 TwiML/WSS 护栏及纯环境变量绑定器（77/77 Vitest）。
+            覆盖支付、链上交易、实时语音流与实时操作系统边界：ZecGuard Rust 支出策略防火墙（102/102 cargo 测试 + u64 溢出检查与属性测试）、GeckoGuard Solana 交易前风控 MCP（81/81 Vitest）、VoiceGuard Twilio Cloud Run 实时 TwiML/WSS 护栏及线上 /health 健康检查（77/77 Vitest），以及 QNX-PulseGuard C++20 RTOS 看门狗（34/34 ctest，main@4bd2555）。
           </p>
           <div class="tag-row">
             <span class="tech-tag">ZecGuard 102/102 Cargo</span>
             <span class="tech-tag">GeckoGuard 81/81 Vitest</span>
-            <span class="tech-tag">VoiceGuard 77/77 Vitest</span>
+            <span class="tech-tag">VoiceGuard 77/77 · Cloud Run</span>
+            <span class="tech-tag">QNX-PulseGuard 34/34 C++20</span>
           </div>
           <div class="proof-links">
             <a href="https://github.com/alphonshhhomenicmtu/zecguard" target="_blank" rel="noopener noreferrer">ZecGuard Rust</a>

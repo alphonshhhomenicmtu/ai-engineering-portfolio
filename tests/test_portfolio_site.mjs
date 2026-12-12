@@ -280,7 +280,7 @@ test('Go systems engineering card states benchmark accurately without falsely cl
   assert.ok(zh.includes('尚未向上游提 PR/合并'));
 });
 
-test('Verified Dec 2026 V3.5 production proof cards, Feishu RAG Kit, 8-sample Docker RL catalog, and per-order scopes are present in index.html and zh.html', () => {
+test('Verified Dec 2026 V3.6 production proof cards, Feishu RAG Kit, 8-sample Docker RL catalog, and per-order scopes are present in index.html and zh.html', () => {
   const requiredTokens = [
     'https://alphonshhhomenicmtu.github.io/roleforge-negotiation-studio/',
     'https://github.com/alphonshhhomenicmtu/roleforge-negotiation-studio',
@@ -294,8 +294,13 @@ test('Verified Dec 2026 V3.5 production proof cards, Feishu RAG Kit, 8-sample Do
     '152/152',
     '8/8',
     'https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness',
-    '709/709',
-    '72/72',
+    '828/828',
+    '36/36',
+    '0% FP',
+    'main@03f36e7',
+    'QNX-PulseGuard',
+    '34/34',
+    'main@4bd2555',
     'AST',
     'ContextBridge',
     '43/43',

@@ -110,13 +110,13 @@ pre,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .nav-links a {
   color: var(--ink-secondary);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
@@ -868,6 +868,39 @@ pre,
   background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
 }
 
+.proof-card-featured {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+}
+
+.wide-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+
+.wide-metric {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #dbeafe;
+  background: #ffffff;
+  min-width: 0;
+}
+
+.wide-metric .wm-val {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.wide-metric .wm-lbl {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
 .scope-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1002,12 +1035,10 @@ pre,
   }
   .kpi-strip,
   .bench-grid,
-  .proof-grid {
+  .wide-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .proof-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  .proof-grid,
   .pricing-grid,
   .scope-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1021,6 +1052,10 @@ pre,
   .hero {
     padding: 28px 0 20px;
   }
+  .hero-eyebrow {
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+  }
   .control-grid,
   .metric-mini-grid,
   .node-trace {
@@ -1028,6 +1063,7 @@ pre,
   }
   .kpi-strip,
   .bench-grid,
+  .wide-metrics,
   .proof-grid,
   .scope-grid {
     grid-template-columns: minmax(0, 1fr);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI 工程与自动化作品集｜浏览器一键交互演示</title>
-  <meta name="description" content="零后端 V3.6 交互作品集：展示 8 套多语言离线 Docker RL 样本库（Python/Rust/Go/3D）、企业级飞书/钉钉/企微私有引证 RAG（25/25 pytest）、RoleForge（26/26）、ReconPilot（39/39）、PE-Verify V6.3（906/906，105 项检查，14 域，72/72 0.0% FP）、QNX-PulseGuard（34/34 C++20 RTOS）、FluxSpec（152/152）、Forge v3 MCP 与安全策略防线（260 测试）。" />
+  <meta name="description" content="零后端 V4.0 系统工程作品集：PE-Verify V6.4.0（929/929 pytest，72/72 幻觉拦截 0.0% FP，3.975ms 对抗 p99，8 套断网 --network none Docker RL 环境）、OpenGuard-Solana（287/287 Vitest，Token-2022 七项扩展校验，SHA-256 模拟绑定，确定性 RPC 容灾）、HiSim-Pro C++20 KV-Cache 仿真器（8,444 req/s，+11.93pp L1 / -44.42% TTFT）与多模态/ML 验证基准（DD-001 V4 R2=0.9482 80/80；KG-002 V17 +3.11pp BA 216/216）。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 22l4.5-12h5L23 22h-3.4l-.8-2.4h-5.6L12.4 22H9zm5.1-5.2h3.8L16 11.4l-1.9 5.4z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -31,20 +31,20 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-eyebrow">按单固定里程碑交付 · 8 套 DOCKER RL 样本库 · 25/25 飞书/企微 RAG · 906/906 PE-VERIFY V6.3 · 34/34 QNX C++20 · 26/26 ROLEFORGE · 39/39 RECONPILOT</div>
-      <h1>可公开核验的生产级 AI 系统、Agent 验证底座与按单交付沙盒。</h1>
+      <div class="hero-eyebrow">2026 年 12 月实测更新 · PE-VERIFY V6.4.0 (929/929) · OPENGUARD-SOLANA (287/287) · HISIM-PRO C++20 (8,444 REQ/S) · 8 套断网 DOCKER RL</div>
+      <h1>可公开核验的生产级 AI 验证底座、安全防火墙与高吞吐系统工程。</h1>
       <p class="hero-lead">
-        大部分 AI 原型在笔记本上跑通一次，但在并发、预算漂移或跨租户越权面前直接崩溃。下方可公开检验我们的最新线上发布（8 套全离线多语言 Docker RL 与 SWE-Bench 样本库、飞书/钉钉/企业微信私有引证 RAG 套件、RoleForge、ReconPilot、PE-Verify V6.3、QNX-PulseGuard C++20 RTOS、FluxSpec 8/8 实拍、Forge v3 MCP、安全防火墙），并在浏览器现场测试 5 套确定性沙盒。
+        大部分 AI 原型在笔记本上跑通一次，但在并发、对抗输入或跨租户越权面前直接崩溃。下方可检验 2026 年 12 月最新实证：PE-Verify V6.4.0（929/929 pytest，3.975ms 对抗 p99）、OpenGuard-Solana（287/287 Vitest）、HiSim-Pro C++20 KV-Cache 仿真器（8,444 req/s）、8 套断网 Docker RL 环境、多模态与 ML 零泄露验证基准（DD-001 V4 R2=0.9482、KG-002 V17 +3.11pp BA），并在浏览器现场运行 5 套确定性沙盒。
       </p>
 
       <div class="hero-actions">
         <a class="btn-cta-primary" href="https://contra.com/alphonso_homenick_vaj1jv65/work" target="_blank" rel="noopener noreferrer">Contra 托管固定总价合作 (USDC)</a>
-        <a class="btn-cta-secondary" href="mailto:alphonshhhomenicmtu50@gmail.com?subject=Fixed-Scope%20Engineering%20Inquiry">直接邮件沟通需求</a>
+        <a class="btn-cta-secondary" href="mailto:alphonshhhomenicmtu50@gmail.com?subject=48h%20Paid%20Spike%20%2F%20Sample%20Tarball%20Request">索取验货样本包 / 48 小时试单</a>
         <a class="btn-cta-secondary" href="#engagement">查看按单交付清单</a>
       </div>
 
       <div class="sandbox-jump">
-        <a class="jump-pill" href="#verified-systems">00 · 最新线上生产实证</a>
+        <a class="jump-pill" href="#verified-systems">00 · 12 月最新系统实证</a>
         <a class="jump-pill" href="#sandbox-1">01 · Shopify 礼品 AI 预览与 n8n</a>
         <a class="jump-pill" href="#sandbox-2">02 · 多租户白标 RAG + GDPR</a>
         <a class="jump-pill" href="#sandbox-3">03 · 发票/财报抽取 + MCP 审计</a>
@@ -56,38 +56,156 @@
 
       <div class="kpi-strip">
         <div class="kpi-card">
-          <div class="kpi-value">906 / 906</div>
-          <div class="kpi-label">PE-Verify V6.3 pytest（105 项检查 / 14 域 + 72/72 幻觉拦截 0.0% FP）</div>
+          <div class="kpi-value">929 / 929</div>
+          <div class="kpi-label">PE-Verify V6.4.0 pytest · 72/72 幻觉拦截 (0.0% FP) · 3.975ms 对抗 p99</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">8 套 + 25</div>
-          <div class="kpi-label">8/8 全离线 Docker --network none RL 样本 + 25/25 飞书/钉钉/企微 RAG</div>
+          <div class="kpi-value">287 / 287</div>
+          <div class="kpi-label">OpenGuard-Solana Vitest · Token-2022 七项扩展防护 · SHA-256 绑定 · RPC 容灾</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">152 + 65</div>
-          <div class="kpi-label">FluxSpec 8/8 实拍（152）+ RoleForge（26）+ ReconPilot（39）pytest</div>
+          <div class="kpi-value">8,444 req/s</div>
+          <div class="kpi-label">HiSim-Pro C++20 KV-Cache 回放 (+11.93pp L1 / -44.42% TTFT) · 8 套断网 Docker RL</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-value">135 + 260</div>
-          <div class="kpi-label">Forge v3 MCP（43+45+47）、安全防线（102+81+77）与 213 Go 并发</div>
+          <div class="kpi-value">296 Pytest</div>
+          <div class="kpi-label">ML 零泄露验证基准：DD-001 V4 (R2=0.9482, 80/80) 与 KG-002 V17 (+3.11pp BA, 216/216)</div>
         </div>
       </div>
     </section>
 
-    <!-- VERIFIED PRODUCTION SYSTEMS -->
+    <!-- VERIFIED PRODUCTION SYSTEMS (V4.0) -->
     <section id="verified-systems" class="section">
       <div class="section-header">
         <div>
-          <div class="section-kicker">可公开检验的源码与线上演示</div>
-          <h2 class="section-title">最新已交付生产系统（公开 GitHub 仓库与在线控制台）</h2>
+          <div class="section-kicker">2026 年 12 月可核验系统实证 · 源码、在线沙盒与可复现基准</div>
+          <h2 class="section-title">最新已验证生产系统与底层基准</h2>
           <p class="section-desc">
-            以下系统均附带完整自动化回归测试、整数级预算或字段契约护栏，以及零明文密钥扫描验证。
+            以下系统均附带离线自动化回归测试、严格失败关闭的资金/契约护栏、bit-exact SHA-256 回执与零明文密钥扫描验证。
           </p>
         </div>
-        <span class="badge badge-pass">公开链接均 HTTP 200</span>
+        <span class="badge badge-pass">2026-12 实测通过 · 0 泄露</span>
       </div>
 
       <div class="proof-grid">
+        <article class="proof-card proof-card-wide">
+          <div class="proof-head">
+            <h3 class="proof-title">PE-Verify V6.4.0 - 智能体确定性验证底座与 14 域物理/数学审计框架</h3>
+            <span class="badge badge-pass">V6.4.0 · 929/929 PYTEST · 72/72 @ 0.0% FP · 3.975MS P99</span>
+          </div>
+          <p class="proof-copy">
+            零 NumPy、模型无关的确定性 Agent 评测底座（V6.4.0 本地实测认证，待公开发布同步）：929/929 pytest 全通过（0 失败，1 项 Linux 专属跳过），覆盖 14 个工程域共 105 项第一性原理校验，实现 72/72 多域受控幻觉拦截（0.0% FP，双跑 bit-exact 复现），对抗输入 p99 延迟低至 3.975ms 并封堵 SymPy 科学计数法指数 DoS。内置 AST 循环/作弊测试检测器、失败关闭的 Stage-2 JSON 裁决对账、McpSchemaGuard 模式钉扎与独立离线 CLI（<code>zero_numpy_runtime=true</code>），并与 8 套断网 <code>--network none</code> Docker RL 环境协同验证。
+          </p>
+          <div class="wide-metrics">
+            <div class="wide-metric">
+              <div class="wm-val">929 / 929</div>
+              <div class="wm-lbl">Pytest 全量通过 (0 失败)</div>
+            </div>
+            <div class="wide-metric">
+              <div class="wm-val">72 / 72 · 0.0% FP</div>
+              <div class="wm-lbl">多域受控幻觉拦截</div>
+            </div>
+            <div class="wide-metric">
+              <div class="wm-val">3.975ms p99</div>
+              <div class="wm-lbl">84 次对抗输入尾延迟</div>
+            </div>
+            <div class="wide-metric">
+              <div class="wm-val">8 套断网环境</div>
+              <div class="wm-lbl">Docker --network none RL 库</div>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">105 项检查 · 14 工程域</span>
+            <span class="tech-tag">AST 循环测试检测器</span>
+            <span class="tech-tag">Stage-2 裁决与 MCP 护栏</span>
+            <span class="tech-tag">zero_numpy_runtime=true</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库与测试集</a>
+            <a href="mailto:alphonshhhomenicmtu50@gmail.com?subject=PE-Verify%20V6.4.0%20Sample%20Tarball%20Request">索取一键验货样本包</a>
+          </div>
+        </article>
+
+        <article class="proof-card proof-card-featured">
+          <div class="proof-head">
+            <h3 class="proof-title">OpenGuard-Solana - 失败关闭智能体交易防火墙与 MCP SDK</h3>
+            <span class="badge badge-pass">在线沙盒 · 287/287 VITEST</span>
+          </div>
+          <p class="proof-copy">
+            零私钥托管的 Solana AI 智能体签名前交易防火墙（本地 M1 离线加固通过 287/287 Vitest 与 tsc 零报错，模拟 RPC 预览版，尚未主网审计）。完整实现 Token-2022 七项扩展（7-extension）铸币检测、带 30 秒过期的 SHA-256 模拟结果与原始交易字节强绑定、带规范 JSON 多数派一致性的确定性多节点 RPC 容灾切换、Ed25519 <code>OPENGUARD_SOL_INTENT_v1</code> 签名意图、BigInt 消费上限、零依赖 xAI Grok / MCP 6 工具护栏及 SHA-256 哈希链审计日志。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">287/287 Vitest</span>
+            <span class="tech-tag">Token-2022 7-Extension Guard</span>
+            <span class="tech-tag">SHA-256 Sim-to-Tx Binding</span>
+            <span class="tech-tag">Deterministic RPC Failover</span>
+          </div>
+          <div class="proof-links">
+            <a href="https://alphonshhhomenicmtu.github.io/openguard-solana/" target="_blank" rel="noopener noreferrer">打开在线防火墙沙盒</a>
+            <a href="https://github.com/alphonshhhomenicmtu/openguard-solana" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+          </div>
+        </article>
+
+        <article class="proof-card proof-card-featured">
+          <div class="proof-head">
+            <h3 class="proof-title">HiSim-Pro - C++20 智能体三级 KV-Cache 仿真器</h3>
+            <span class="badge badge-pass">8,444 REQ/S · +11.93PP L1 · -44.42% TTFT</span>
+          </div>
+          <p class="proof-copy">
+            离线纯 CPU 三级（<code>L1 HBM -&gt; L2 Host DRAM -&gt; L3 NVMe</code>）基数树 KV 缓存与连续批处理推理仿真器，内置自动编译的 C++20（<code>-O3 -Werror</code>）基数哈希与淘汰堆加速引擎，并与纯 Python 回退实现 bit-exact 一致（29/29 pytest）。在 10,000 请求压测中达成 8,444 req/s 确定性回放（<code>DET=True</code> SHA-256），在多轮代码智能体负载下实现 +11.93pp L1 命中率（对比 LRU 三级）与 -44.42% TTFT（对比 LRU HBM），附零泄露轨迹归一化器与零 CDN 交互看板。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">C++20 -O3 加速引擎</span>
+            <span class="tech-tag">8,444 req/s 确定性回放</span>
+            <span class="tech-tag">+11.93pp L1 · -44.42% TTFT</span>
+            <span class="tech-tag">29/29 Pytest · 三级 KV</span>
+          </div>
+          <div class="proof-links">
+            <a href="mailto:alphonshhhomenicmtu50@gmail.com?subject=HiSim-Pro%20C%2B%2B20%20KV-Cache%20Benchmark%20Pack">索取 C++20 基准评测包</a>
+            <a href="#engagement">查看系统工程报价</a>
+          </div>
+        </article>
+
+        <article class="proof-card proof-card-featured">
+          <div class="proof-head">
+            <h3 class="proof-title">8 套多语言全离线 Docker Harbor RL 与 SWE 样本库</h3>
+            <span class="badge badge-pass">8/8 --NETWORK NONE · 四态防作弊</span>
+          </div>
+          <p class="proof-copy">
+            100% 原创断网 Docker（<code>--network none</code>）Harbor / Terminal-Bench 评测与训练任务库，覆盖 8 类工程栈：Python SQLite + Merkle 审计链、全本地 Three.js r172 3D 仓库导航、4 次提交私有计费仓库、Node 22 TypeScript SSRF/TOCTOU、Linux SRE 排障、Python asyncio 防击穿缓存、零三方依赖 Rust KV+WAL，以及纯 Go 并发租约器（<code>go test -race</code>）。每套均通过四态防作弊门禁与双跑 SHA-256 一致性回执。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">Python / 纯 Rust / Go -race</span>
+            <span class="tech-tag">TS / Three.js r172 3D / SRE</span>
+            <span class="tech-tag">四态防作弊哈希回执</span>
+            <span class="tech-tag">按环境单采 · 支持 1 周付费试单</span>
+          </div>
+          <div class="proof-links">
+            <a href="mailto:alphonshhhomenicmtu50@gmail.com?subject=8-Sample%20Docker%20RL%20Pack%20-%201-Week%20Paid%20Trial">索取样本验货包 / 1 周付费试单</a>
+            <a href="#engagement">查看按单报价与里程碑</a>
+          </div>
+        </article>
+
+        <article class="proof-card proof-card-featured">
+          <div class="proof-head">
+            <h3 class="proof-title">多模态与 ML 零泄露验证基准（DD-001 V4 &amp; KG-002 V17）</h3>
+            <span class="badge badge-pass">R2=0.9482 (80/80) · +3.11PP BA (216/216)</span>
+          </div>
+          <p class="proof-copy">
+            严格按分组/折内隔离且输出 bit-exact SHA-256 校验的离线 ML 基准套件。语音声学验证（DD-001 V4）：有声帧多分辨率 DSP + 五族分层集成与简约门控校准，独立学校分组 CV 达 R2=0.9482（校准 5 折 CV 0.9473，6/6 基准全胜零回退，80/80 pytest）。大模型归因验证（KG-002 V17）：严格凸按类对数线性元融合 + 111 项零 GPU 排版压缩特征 + 7 参照模型交叉困惑度，将 2,699 条真实 OOF 平衡准确率提升 +3.11pp BA（0.7057 -&gt; 0.7369，5/5 折全胜，216/216 pytest）。
+          </p>
+          <div class="tag-row">
+            <span class="tech-tag">DD-001 V4 · R2=0.9482 · 80/80</span>
+            <span class="tech-tag">KG-002 V17 · +3.11pp BA · 216/216</span>
+            <span class="tech-tag">严格折内零泄露隔离</span>
+            <span class="tech-tag">SHA-256 复现校验</span>
+          </div>
+          <div class="proof-links">
+            <a href="mailto:alphonshhhomenicmtu50@gmail.com?subject=ML%20Verification%20Benchmarks%20Inquiry">索取验证报告</a>
+            <a href="#engagement">固定总价评测底座</a>
+          </div>
+        </article>
+
         <article class="proof-card">
           <div class="proof-head">
             <h3 class="proof-title">RoleForge Negotiation Studio - 租户隔离 RAG</h3>
@@ -148,20 +266,20 @@
 
         <article class="proof-card">
           <div class="proof-head">
-            <h3 class="proof-title">PE-Verify V6.3 - 智能体工程验证框架</h3>
-            <span class="badge badge-pass">906/906 PYTEST · 105 项检查 · 72/72</span>
+            <h3 class="proof-title">企业级飞书 / 钉钉 / 企业微信私有引证 RAG 套件</h3>
+            <span class="badge badge-pass">开源实证 · 25/25 PYTEST · DOCKER COMPOSE</span>
           </div>
           <p class="proof-copy">
-            面向 Agent 流程的确定性评估底座（线上 main@291db0e），已升级至 906/906 pytest 通过、105 项检查覆盖 14 个工程域（含控制/信号与算法）、72/72 多域受控幻觉拦截（0.0% FP）、AST 循环/作弊测试检测器与独立离线 CLI（zero_numpy_runtime=true），在上线前拦截虚假通过与隐蔽退化。
+            面向国内企业与 B2B 客户私有化交付的 FastAPI + Docker Compose 办公智能体底座，原生支持飞书 HMAC-SHA256、钉钉 HMAC-SHA256 与企业微信 SHA-1 Webhook 验签、300s 防重放与 SQLite 事件去重。内置入模前 PII 自动脱敏、高敏动作人工审批门禁及 FEISHU_AUDIT_V1 SHA-256 哈希链审计日志，25/25 pytest 全通过。
           </p>
           <div class="tag-row">
-            <span class="tech-tag">906/906 Pytest</span>
-            <span class="tech-tag">105 项检查 · 14 域</span>
-            <span class="tech-tag">72/72 拦截 · 0.0% FP</span>
-            <span class="tech-tag">AST 检测器 · 离线 CLI</span>
+            <span class="tech-tag">飞书 / 钉钉 / 企微验签</span>
+            <span class="tech-tag">LLM 前 PII 脱敏</span>
+            <span class="tech-tag">SHA-256 防篡改审计链</span>
+            <span class="tech-tag">25/25 Pytest · 一键容器</span>
           </div>
           <div class="proof-links">
-            <a href="https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness" target="_blank" rel="noopener noreferrer">查看仓库与测试集</a>
+            <a href="https://github.com/alphonshhhomenicmtu/enterprise-feishu-rag-kit" target="_blank" rel="noopener noreferrer">查看 GitHub 源码</a>
           </div>
         </article>
 
@@ -204,45 +322,6 @@
             <a href="https://github.com/alphonshhhomenicmtu/zecguard" target="_blank" rel="noopener noreferrer">ZecGuard Rust</a>
             <a href="https://alphonshhhomenicmtu.github.io/geckoguard-solana-mcp/" target="_blank" rel="noopener noreferrer">GeckoGuard 在线演示</a>
             <a href="https://alphonshhhomenicmtu.github.io/voiceguard-twilio-relay/" target="_blank" rel="noopener noreferrer">VoiceGuard 在线演示</a>
-          </div>
-        </article>
-
-        <article class="proof-card">
-          <div class="proof-head">
-            <h3 class="proof-title">企业级飞书 / 钉钉 / 企业微信私有引证 RAG 套件</h3>
-            <span class="badge badge-pass">开源实证 · 25/25 PYTEST · DOCKER COMPOSE</span>
-          </div>
-          <p class="proof-copy">
-            面向国内企业与 B2B 客户私有化交付的 FastAPI + Docker Compose 办公智能体底座，原生支持飞书 HMAC-SHA256、钉钉 HMAC-SHA256 与企业微信 SHA-1 Webhook 验签、300s 防重放与 SQLite 事件去重。内置入模前 PII 自动脱敏、高敏动作人工审批门禁及 FEISHU_AUDIT_V1 SHA-256 哈希链审计日志，25/25 pytest 全通过。
-          </p>
-          <div class="tag-row">
-            <span class="tech-tag">飞书 / 钉钉 / 企微验签</span>
-            <span class="tech-tag">LLM 前 PII 脱敏</span>
-            <span class="tech-tag">SHA-256 防篡改审计链</span>
-            <span class="tech-tag">25/25 Pytest · 一键容器</span>
-          </div>
-          <div class="proof-links">
-            <a href="https://github.com/alphonshhhomenicmtu/enterprise-feishu-rag-kit" target="_blank" rel="noopener noreferrer">查看 GitHub 源码</a>
-          </div>
-        </article>
-
-        <article class="proof-card">
-          <div class="proof-head">
-            <h3 class="proof-title">8 套多语言全离线 Docker Harbor RL 与 SWE 样本库</h3>
-            <span class="badge badge-pass">8/8 --NETWORK NONE · 四态防作弊</span>
-          </div>
-          <p class="proof-copy">
-            100% 原创断网 Docker（--network none）Harbor / Terminal-Bench 评测与训练任务库，覆盖 8 类工程栈：Python SQLite + Merkle 审计链、全本地 Three.js r172 3D 仓库导航、4 次提交私有计费仓库、Node 22 TypeScript SSRF/TOCTOU、Linux SRE 排障、Python asyncio 防击穿缓存、零三方依赖 Rust KV+WAL，以及纯 Go 并发租约器（go test -race）。每套均通过四态防作弊门禁与双跑 SHA-256 一致性回执。
-          </p>
-          <div class="tag-row">
-            <span class="tech-tag">Python / 纯 Rust / Go -race</span>
-            <span class="tech-tag">TS / Three.js r172 3D / SRE</span>
-            <span class="tech-tag">四态防作弊哈希回执</span>
-            <span class="tech-tag">按环境单采 · 支持 1 周付费试单</span>
-          </div>
-          <div class="proof-links">
-            <a href="mailto:alphonshhhomenicmtu50@gmail.com?subject=8-Sample%20Docker%20RL%20Pack%20-%201-Week%20Paid%20Trial">索取样本验货包 / 1 周付费试单</a>
-            <a href="#engagement">查看按单报价与里程碑</a>
           </div>
         </article>
       </div>
@@ -741,10 +820,10 @@
         <article class="scope-card">
           <div class="scope-head">
             <h3 class="scope-title">01 · Agent RL 环境与确定性评测底座</h3>
-            <span class="scope-meta">Harbor / Terminal-Bench / Three.js 3D · 支持 1 周付费试单</span>
+            <span class="scope-meta">Harbor / Terminal-Bench / Three.js 3D · 支持 48h 试单 / 1 周付费试单</span>
           </div>
           <p class="scope-copy">
-            构建可复现 8 大工程栈的 `--network none` 离线 Docker 沙盒（Python / Rust / Go -race / TypeScript / Three.js r172 3D / Linux SRE），内置四态防作弊与 bit-exact SHA-256 验收回执。
+            构建可复现 8 大工程栈的 <code>--network none</code> 离线 Docker 沙盒（Python / Rust / Go -race / TypeScript / Three.js r172 3D / Linux SRE），内置四态防作弊、bit-exact SHA-256 回执与 PE-Verify V6.4.0 校验（929/929 pytest，3.975ms p99）。
           </p>
         </article>
         <article class="scope-card">

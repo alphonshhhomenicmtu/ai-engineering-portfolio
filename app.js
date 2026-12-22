@@ -1,5 +1,5 @@
 /**
- * DOM controller mounting all 4 deterministic interactive sandboxes on index.html (en) and zh.html (zh).
+ * DOM controller mounting all 5 deterministic interactive sandboxes on index.html (en) and zh.html (zh).
  */
 
 import {

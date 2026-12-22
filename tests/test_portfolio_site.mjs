@@ -72,11 +72,22 @@ test('index.html and zh.html contain valid landmarks, zero external CDNs, and ev
     // Zero external CDN script or stylesheet dependencies
     assert.equal(/<(?:script|link)\b[^>]+(?:src|href)=["']https?:\/\//i.test(html), false, `${htmlFile} references external CDN`);
 
-    // Every DOM ID required by app.js must exist
+    // Every DOM ID must be unique and every ID required by app.js must exist
+    const allIds = Array.from(html.matchAll(/\bid=["']([^"']+)["']/g), (m) => m[1]);
+    assert.equal(new Set(allIds).size, allIds.length, `${htmlFile} contains duplicate DOM id attributes`);
     for (const id of requiredIds) {
       const idRe = new RegExp(`id=["']${id}["']`);
       assert.ok(idRe.test(html), `${htmlFile} missing required element id="${id}"`);
     }
+
+    // Zero unescaped arrow tokens inside <span> text nodes
+    assert.equal(/<span>[^<]*(?:<-|->)[^<]*<\/span>/.test(html), false, `${htmlFile} contains unescaped <- or -> inside <span>`);
+
+    // Balanced V4.0 card grid: 1 full-width flagship + 10 paired 2-col cards = 11 total, 4 KPI tiles, 4 wide-metrics
+    assert.equal((html.match(/class="proof-card(?:\s|")/g) || []).length, 11, `${htmlFile} expected 11 proof cards`);
+    assert.equal((html.match(/proof-card-wide/g) || []).length, 1, `${htmlFile} expected 1 flagship wide proof card`);
+    assert.equal((html.match(/class="kpi-card"/g) || []).length, 4, `${htmlFile} expected 4 KPI cards`);
+    assert.equal((html.match(/class="wide-metric"/g) || []).length, 4, `${htmlFile} expected 4 flagship wide-metric tiles`);
 
     // All relative ./ links and local #anchors resolve cleanly
     for (const m of html.matchAll(/(?:href|src)=["'](\.\/[^"'#]+)["']/g)) {
@@ -280,8 +291,48 @@ test('Go systems engineering card states benchmark accurately without falsely cl
   assert.ok(zh.includes('尚未向上游提 PR/合并'));
 });
 
-test('Verified Dec 2026 V3.6 production proof cards, Feishu RAG Kit, 8-sample Docker RL catalog, and per-order scopes are present in index.html and zh.html', () => {
+test('Verified Dec 2026 V4.0 production proof cards (PE-Verify V6.4.0, OpenGuard-Solana, HiSim-Pro C++20, ML benchmarks) and per-order scopes are present in index.html and zh.html', () => {
   const requiredTokens = [
+    // PE-Verify V6.4.0 + 8 air-gapped Docker RL environments
+    'https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness',
+    'PE-Verify V6.4.0',
+    '929/929',
+    '72/72',
+    '0.0% FP',
+    '3.975ms',
+    '105',
+    'AST',
+    'zero_numpy_runtime=true',
+    '--network none',
+    'Three.js r172',
+    'asyncio',
+    'Rust',
+    'go test -race',
+    // OpenGuard-Solana
+    'https://alphonshhhomenicmtu.github.io/openguard-solana/',
+    'https://github.com/alphonshhhomenicmtu/openguard-solana',
+    'OpenGuard-Solana',
+    '287/287',
+    'Token-2022',
+    '7-Extension Guard',
+    'SHA-256 Sim-to-Tx Binding',
+    'Deterministic RPC Failover',
+    // HiSim-Pro C++20 KV-Cache Simulator
+    'HiSim-Pro',
+    'C++20',
+    '8,444 req/s',
+    '+11.93pp',
+    '-44.42%',
+    'TTFT',
+    '29/29',
+    // Multi-Modal & ML Verification Benchmarks
+    'DD-001 V4',
+    'R2=0.9482',
+    '80/80',
+    'KG-002 V17',
+    '+3.11pp BA',
+    '216/216',
+    // Preserved live shipped releases
     'https://alphonshhhomenicmtu.github.io/roleforge-negotiation-studio/',
     'https://github.com/alphonshhhomenicmtu/roleforge-negotiation-studio',
     '26/26',
@@ -293,15 +344,9 @@ test('Verified Dec 2026 V3.6 production proof cards, Feishu RAG Kit, 8-sample Do
     'https://www.youtube.com/watch?v=HtQrMyJEZJY',
     '152/152',
     '8/8',
-    'https://github.com/alphonshhhomenicmtu/pe-verify-ple-harness',
-    '906/906',
-    '72/72',
-    '0.0% FP',
-    'main@291db0e',
     'QNX-PulseGuard',
     '34/34',
     'main@4bd2555',
-    'AST',
     'ContextBridge',
     '43/43',
     'TrialGuard GxP',
@@ -316,29 +361,32 @@ test('Verified Dec 2026 V3.6 production proof cards, Feishu RAG Kit, 8-sample Do
     '77/77',
     'https://github.com/alphonshhhomenicmtu/enterprise-feishu-rag-kit',
     '25/25',
-    'Three.js r172',
-    'asyncio',
-    'Rust',
-    'go test -race',
-    '--network none',
     'https://contra.com/alphonso_homenick_vaj1jv65/work',
     'mailto:alphonshhhomenicmtu50@gmail.com',
   ];
   for (const htmlFile of ['index.html', 'zh.html']) {
     const content = readSiteFile(htmlFile);
     for (const token of requiredTokens) {
-      assert.ok(content.includes(token), `${htmlFile} missing verified token/link: ${token}`);
+      assert.ok(content.includes(token), `${htmlFile} missing verified V4.0 token/link: ${token}`);
+    }
+    for (const stale of ['PE-Verify V6.3', 'PE-Verify V5.5', '906/906', '709/709', 'main@291db0e']) {
+      assert.equal(content.includes(stale), false, `${htmlFile} still contains stale pre-V4 token: ${stale}`);
     }
   }
 
   const en = readSiteFile('index.html');
-  for (const enToken of ['OWASP LLM Top 10', 'CWE', 'MCP', 'Rust', 'scope-grid', '1-Week Paid Trial', '4-state anti-cheat']) {
-    assert.ok(en.includes(enToken), `index.html missing V3.5 EN scope token: ${enToken}`);
+  for (const enToken of ['OWASP LLM Top 10', 'CWE', 'MCP', 'Rust', 'scope-grid', '1-Week Paid Trial', '4-state anti-cheat', '48h Paid Spike']) {
+    assert.ok(en.includes(enToken), `index.html missing V4.0 EN scope token: ${enToken}`);
   }
 
   const zh = readSiteFile('zh.html');
   for (const zhToken of ['Harbor / Terminal-Bench / Three.js 3D', 'Citation RAG', '30% / 70%', 'scope-grid', '1 周付费试单', '四态防作弊']) {
-    assert.ok(zh.includes(zhToken), `zh.html missing V3.5 CN scope token: ${zhToken}`);
+    assert.ok(zh.includes(zhToken), `zh.html missing V4.0 CN scope token: ${zhToken}`);
+  }
+
+  const readme = readSiteFile('README.md');
+  for (const token of ['v4.0', 'PE-Verify V6.4.0', '929/929', '3.975ms', 'OpenGuard-Solana', '287/287', 'HiSim-Pro', '8,444 req/s', '+11.93pp', '-44.42%', 'DD-001 V4', 'R2=0.9482', 'KG-002 V17', '+3.11pp BA']) {
+    assert.ok(readme.includes(token), `README.md missing V4.0 receipt: ${token}`);
   }
 });
 
@@ -348,11 +396,14 @@ test('styles.css enforces responsive breakpoints and zero horizontal overflow gu
   assert.ok(css.includes('@media (max-width: 980px)'));
   assert.ok(css.includes('@media (max-width: 640px)'));
   assert.ok(css.includes('min-width: 0'));
+  assert.ok(css.includes('.wide-metrics'));
 });
 
-test('strict sanitization & language boundary: zero banned English cliches, zero Chinese in index.html, zero internal IDs', () => {
-  const indexHtml = readSiteFile('index.html');
-  assert.equal(/[\u4e00-\u9fff]/.test(indexHtml.replace(/中文版/g, '')), false, 'index.html should only contain Chinese in the language switcher label');
+test('strict sanitization & language boundary: zero banned English hype words, zero em-dashes, strictly zero CJK in index.html/README/CSS, zero internal IDs', () => {
+  for (const enOnlyFile of ['index.html', 'README.md', 'styles.css']) {
+    const text = readSiteFile(enOnlyFile);
+    assert.equal(/[\u4e00-\u9fff]/.test(text), false, `${enOnlyFile} must contain strictly 0 CJK characters`);
+  }
 
   const bannedEnglishRe = new RegExp(
     '\\b(' +
@@ -368,15 +419,30 @@ test('strict sanitization & language boundary: zero banned English cliches, zero
         'buckle up',
         "let's dive in",
         "here's why it matters",
+        'cutting-edge',
+        'world-class',
+        'synergy',
+        'groundbreaking',
+        'state-of-the-art',
+        'next-gen',
+        'supercharge',
+        'bespoke',
+        'holistic',
+        'transformative',
+        'paradigm',
+        'streamline',
+        'reimagine',
+        'innovative',
+        'disruptive',
       ].join('|') +
-      ')\\b|\u2014',
+      ')\\b|\u2014|\u2013|&mdash;|&#8212;|&ndash;',
     'i',
   );
 
   for (const enFile of ['index.html', 'engine.js', 'app.js', 'styles.css', 'README.md']) {
     const content = readSiteFile(enFile);
     const match = content.match(bannedEnglishRe);
-    assert.equal(match, null, `${enFile} contains banned cliche or em-dash: ${match && match[0]}`);
+    assert.equal(match, null, `${enFile} contains banned hype word or em/en-dash: ${match && match[0]}`);
   }
 
   // Construct internal workspace/agent identifier regex without embedding raw forbidden literals in source
